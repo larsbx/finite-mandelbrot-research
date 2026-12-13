@@ -61,6 +61,9 @@ from dynamics.multiset_b3_localization import multiset_b3_localization_smoke
 from dynamics.critical_relation_multiset import critical_relation_multiset_smoke
 from dynamics.critical_relation_residual_multiset import critical_relation_residual_multiset_smoke
 from dynamics.r41_algebraic_root_certificate import r41_algebraic_root_certificate_smoke
+from certificates.atlas_component_witness import component_witnesses_smoke
+from certificates.atlas_rational_misiurewicz_witness import rational_misiurewicz_witnesses_smoke
+from certificates.atlas_cascade_witness import cascade_witnesses_smoke
 
 
 def test_rational_field_laws() -> Bool:
@@ -340,6 +343,9 @@ def run_smoke_tests() raises -> Bool:
     _ = report.record("critical-relation divisor multiset", critical_relation_multiset_smoke())
     _ = report.record("R41 residual divisor multiset", critical_relation_residual_multiset_smoke())
     _ = report.record("R41 algebraic roots", r41_algebraic_root_certificate_smoke())
+    _ = report.record("atlas component witnesses", component_witnesses_smoke())
+    _ = report.record("atlas rational Misiurewicz witnesses", rational_misiurewicz_witnesses_smoke())
+    _ = report.record("atlas cascade prefix witness", cascade_witnesses_smoke())
     report.print_summary("finite-regime Mandelbrot smoke suite")
     return report.all_passed()
 

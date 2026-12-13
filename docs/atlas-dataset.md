@@ -120,3 +120,13 @@ boundary of claims in `README.md` applies to it unchanged.
 - Every traced position is checked against the equation its exact type states:
   vizops refuses the page, and writes nothing, if any disagree. At the time of
   writing that is 0 of 357.
+
+## 6. Structure certificate companion
+
+The versioned companion `pixi run atlas-structure-certificates` emits scoped
+finite witnesses for named components, rational Misiurewicz parameters, and
+the period-doubling prefix. See [structure certificates](structure-certificates.md).
+This companion leaves the original seven-section dataset unchanged. The
+existing `pixi run structure-streams` remains the export for valley streams
+and golden-mean convergents. These exports are evidence about finite data,
+not certificates of the analytic placement, convergence, or generic landing.
