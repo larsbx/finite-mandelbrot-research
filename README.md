@@ -257,3 +257,5 @@ Active research kernel with enforced terminology, rank-2 ontology, C1 proof-stat
 ## Research literature intake
 
 The [October 2026 open-problems integration](docs/open-problems-integration-2026-10-11.md) maps the supplied survey to C1 residual closure, the multiset bridge, the existing core-entropy gate and the bulb/Ford companion project. It preserves the source with provenance, records citation corrections and identifies statement-level review obligations. It does not change accepted theorem tags or proof status.
+
+An [external claim of MLC](docs/external-mlc-claim-2026-12-23.md) dated 2026-12-22 is recorded as unverified. It changes no theorem tag or proof status.
