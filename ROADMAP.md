@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: current as of 2026-10-21.
+Status: current as of 2026-12-23.
 
 This roadmap separates two kinds of work that must not be conflated:
 
@@ -122,6 +122,10 @@ Current priority order:
 3. `FiberDefinitionAdapterProofObject`;
 4. `C1FinalProofObject`;
 5. performance work needed by those proof objects.
+
+Working order, effective 2026-12-23: effort goes first to items 2 and 3, which
+C1 needs whether or not the [unverified external MLC claim](docs/external-mlc-claim-2026-12-23.md)
+holds. Item 1 remains the highest-priority open block; no proof state changes.
 
 Local Misiurewicz, parabolic, hyperbolic, bounded-search, renderer, or finite
 certificate successes are insufficient to close this phase.

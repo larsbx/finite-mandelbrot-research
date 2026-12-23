@@ -127,6 +127,10 @@ The current priority order is:
 4. `C1FinalProofObject`
 5. performance optimization of Mojo kernels used by those proof objects
 
+Working order, effective 2026-12-23: effort goes first to items 2 and 3, which
+C1 needs whether or not the [unverified external MLC claim](external-mlc-claim-2026-12-23.md)
+holds. Item 1 remains the highest-priority open block; no proof state changes.
+
 ## Current status
 
 C1 is not proved. The repo has scaffolds for the proof route, but the remaining high-priority mathematical gap is:
