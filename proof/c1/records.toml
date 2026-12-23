@@ -68,11 +68,11 @@ next_action = "convert side/landing checks into proof objects"
 name = "SeparatorCatalogueCompleteness"
 kind = "pending_dependency"
 statement = "every admitted classical separator is eventually enumerated"
-source_or_reason = "scaffolded: fair enumeration runs, finite normalization coverage is unproved"
+source_or_reason = "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; component-arc codes, side-witness extraction and the match with the classical separator family are open"
 dependencies = []
 tags = ["status:scaffolded"]
 final_role = "every admitted classical separator is eventually enumerated"
-next_action = "prove finite normalization and fair enumeration coverage"
+next_action = "cover component-arc codes, extract side witnesses, and match the classical separator family"
 
 [[record]]
 name = "FiberDefinitionAdapter"

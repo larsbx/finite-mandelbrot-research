@@ -142,6 +142,10 @@ MLC
 
 Those require additional lemmas.
 
+## Computed two-ray case
+
+An accepted code is well formed; it is not yet a separator. Whether its two rays are co-landing, and the fair enumeration of the pairs that are, is computed in [the two-ray catalogue](C1_two_ray_catalogue.md).
+
 ## Next blocker after this lemma
 
 Once rational separator coding is accepted, the remaining hard-direction blockers are:

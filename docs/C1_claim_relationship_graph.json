@@ -87,8 +87,8 @@
       "statement": "every admitted classical separator is eventually enumerated",
       "scope": "the final C1 proof object",
       "record_kind": "pending_dependency",
-      "source": "reason: scaffolded: fair enumeration runs, finite normalization coverage is unproved",
-      "leaks": "scaffolded: fair enumeration runs, finite normalization coverage is unproved"
+      "source": "reason: scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; component-arc codes, side-witness extraction and the match with the classical separator family are open",
+      "leaks": "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; component-arc codes, side-witness extraction and the match with the classical separator family are open"
     },
     {
       "id": "SeparatorCatalogueSoundness",

@@ -216,7 +216,7 @@
       ]
     },
     "SeparatorCatalogueCompleteness": {
-      "id": "sha256:56901d8c2afd8a05c74a11f73562602898d0704f523fdbc8c3a1dd1507f37a88",
+      "id": "sha256:0e8f5d944af2ca270a79383b6c0689f08abeac2f8fe846fe9fafae88e1972983",
       "kind": "pending_dependency",
       "statement": "every admitted classical separator is eventually enumerated",
       "scope": "the final C1 proof object",
@@ -224,7 +224,7 @@
       "evidence": [
         [
           "reason",
-          "scaffolded: fair enumeration runs, finite normalization coverage is unproved"
+          "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; component-arc codes, side-witness extraction and the match with the classical separator family are open"
         ]
       ],
       "tags": [
@@ -362,7 +362,7 @@
       "tags": []
     },
     "C1": {
-      "id": "sha256:a7e826904e42f949ee8b59a5bb3b1abcbbd309492a91a06f444893ea2bdaec65",
+      "id": "sha256:ef35ff599c6f48f79fdf33335a2cd965129bd495d3ca619db1a5c02d57a75c38",
       "kind": "pending_dependency",
       "statement": "the C1 proof object is accepted",
       "scope": "the final C1 proof object",
@@ -375,7 +375,7 @@
           "accepted"
         ],
         [
-          "sha256:56901d8c2afd8a05c74a11f73562602898d0704f523fdbc8c3a1dd1507f37a88",
+          "sha256:0e8f5d944af2ca270a79383b6c0689f08abeac2f8fe846fe9fafae88e1972983",
           "every admitted classical separator is eventually enumerated",
           "C1/SeparatorCatalogueCompleteness",
           "same",
