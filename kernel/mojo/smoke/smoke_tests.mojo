@@ -34,6 +34,8 @@ from c1.theorem_tags.theorem_tag_import_ledger import ImportConclusionKind, Impo
 from c1.residual.residual_directive_carrier import residual_directive_carrier_smoke
 from c1.carrier.carrier_density_profile import carrier_density_profile_smoke
 from c1.separator.separated_density import separated_density_smoke
+from c1.separator.root_separation import root_separation_smoke
+from c1.separator.two_ray_catalogue import two_ray_catalogue_smoke
 from certificates.misiurewicz_catalogue import misiurewicz_catalogue_smoke
 from c1.wake.misiurewicz_prefix_graph import misiurewicz_prefix_graph_smoke
 from finite_exact.integer_gcd import gcd_int, gcd_i64, gcd_i64_or_one
@@ -321,6 +323,8 @@ def run_smoke_tests() raises -> Bool:
     _ = report.record("exact angle tuning", angle_tuning_smoke())
     _ = report.record("limb streams by rotation number", limb_streams_smoke())
     _ = report.record("separated density", separated_density_smoke())
+    _ = report.record("two-ray separator catalogue", two_ray_catalogue_smoke())
+    _ = report.record("root separation", root_separation_smoke())
     _ = report.record("carrier density profile", carrier_density_profile_smoke())
     _ = report.record("Misiurewicz exact-type catalogue", misiurewicz_catalogue_smoke())
     _ = report.record("Misiurewicz prefix graph", misiurewicz_prefix_graph_smoke())

@@ -68,6 +68,8 @@ ComponentArcSeparator(root: RootHandle, component_id, landing_tag)
 
 Admissibility requires the component arc to be attached to a known hyperbolic-boundary/root tag. No generic component boundary claim is allowed.
 
+These codes are not needed to present the fiber relation: [C1 fiber separator family](C1_fiber_separator_family.md) replaces them by a clause on closures of hyperbolic components.
+
 ## Catalogue enumeration
 
 A catalogue prefix at depth `N` must enumerate every admissible code whose size is at most `N`, where size is measured by:

@@ -3,7 +3,8 @@
 # This module is intentionally finite and conservative. It records the
 # canonical-coding obligations for rational-ray separators used in the C1
 # catalogue-extensionality bridge. It does not prove MLC, fibre triviality, or
-# generic boundary landing.
+# generic boundary landing. An accepted code is well formed, not a separator:
+# whether its rays are co-landing is decided by two_ray_catalogue.mojo.
 
 from dynamics.ray_address import RayAddr, same_ray_addr, ray_addr_before
 
@@ -105,7 +106,7 @@ fn same_separator_identity(x: CanonicalTwoRayCode, y: CanonicalTwoRayCode) -> Bo
 
 fn demo_swap_invariant_identity() -> Bool:
     let a = RayAddr(1, 3)
-    let b = RayAddr(1, 2)
+    let b = RayAddr(2, 3)
     let x = canonical_two_ray_code(a, b, "RationalRayLanding", "SchleicherRationalRayLanding")
     let y = canonical_two_ray_code(b, a, "RationalRayLanding", "SchleicherRationalRayLanding")
     return same_separator_identity(x, y)
@@ -119,7 +120,7 @@ fn demo_duplicate_rejected() -> Bool:
 
 fn demo_generic_landing_rejected() -> Bool:
     let a = RayAddr(1, 3)
-    let b = RayAddr(1, 2)
+    let b = RayAddr(2, 3)
     let x = canonical_two_ray_code(a, b, "GenericBoundaryLanding", "UnprovedGenericLanding")
     return not x.admissible
 

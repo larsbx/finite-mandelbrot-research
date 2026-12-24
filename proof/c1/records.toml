@@ -68,21 +68,21 @@ next_action = "convert side/landing checks into proof objects"
 name = "SeparatorCatalogueCompleteness"
 kind = "pending_dependency"
 statement = "every admitted classical separator is eventually enumerated"
-source_or_reason = "scaffolded: fair enumeration runs, finite normalization coverage is unproved"
+source_or_reason = "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; side-witness extraction, closure certificates and theorem-tag payload instances are open"
 dependencies = []
 tags = ["status:scaffolded"]
 final_role = "every admitted classical separator is eventually enumerated"
-next_action = "prove finite normalization and fair enumeration coverage"
+next_action = "extract side witnesses, certify common closures beyond roots, and instantiate the imported theorem tags"
 
 [[record]]
 name = "FiberDefinitionAdapter"
 kind = "pending_dependency"
 statement = "persistent finite non-separation presents the classical same-fiber relation on the covered domain"
-source_or_reason = "scaffolded: the adapter exists, the classical fiber convention and on-separator routing are not stated exactly"
+source_or_reason = "scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; they are checked on roots only and the adapter does not carry the clause"
 dependencies = []
 tags = ["status:scaffolded"]
 final_role = "persistent finite non-separation presents the classical same-fiber relation on the covered domain"
-next_action = "state exact classical fiber convention and on-separator routing"
+next_action = "carry the closure clause in the adapter and instantiate the FiberDefinitionEquivalence payload"
 
 [[record]]
 name = "ResidualClosureNoMissingLinks"
