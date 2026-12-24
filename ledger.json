@@ -216,7 +216,7 @@
       ]
     },
     "SeparatorCatalogueCompleteness": {
-      "id": "sha256:0e8f5d944af2ca270a79383b6c0689f08abeac2f8fe846fe9fafae88e1972983",
+      "id": "sha256:35b09ded538dc79efd39d7636d9bdca83332fa234c10f6004a32f31cb18d64aa",
       "kind": "pending_dependency",
       "statement": "every admitted classical separator is eventually enumerated",
       "scope": "the final C1 proof object",
@@ -224,7 +224,7 @@
       "evidence": [
         [
           "reason",
-          "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; component-arc codes, side-witness extraction and the match with the classical separator family are open"
+          "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; side-witness extraction, closure certificates and theorem-tag payload instances are open"
         ]
       ],
       "tags": [
@@ -232,7 +232,7 @@
       ]
     },
     "FiberDefinitionAdapter": {
-      "id": "sha256:39033ca23109eef5d38f12265fb87d02e2fcd6febb2f0233e1a7af7e2f27e9a5",
+      "id": "sha256:ac21dab2efef4580124794bd0d44869d2ed6966f5d8f891cdfa8e02ed97ba70d",
       "kind": "pending_dependency",
       "statement": "persistent finite non-separation presents the classical same-fiber relation on the covered domain",
       "scope": "the final C1 proof object",
@@ -240,7 +240,7 @@
       "evidence": [
         [
           "reason",
-          "scaffolded: the adapter exists, the classical fiber convention and on-separator routing are not stated exactly"
+          "scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; they are checked on roots only and the adapter does not carry the clause"
         ]
       ],
       "tags": [
@@ -362,7 +362,7 @@
       "tags": []
     },
     "C1": {
-      "id": "sha256:ef35ff599c6f48f79fdf33335a2cd965129bd495d3ca619db1a5c02d57a75c38",
+      "id": "sha256:606e57e3118fc3bca5fcbe3b051baeb5216c4be02a4e395dd49511269a9b321d",
       "kind": "pending_dependency",
       "statement": "the C1 proof object is accepted",
       "scope": "the final C1 proof object",
@@ -375,14 +375,14 @@
           "accepted"
         ],
         [
-          "sha256:0e8f5d944af2ca270a79383b6c0689f08abeac2f8fe846fe9fafae88e1972983",
+          "sha256:35b09ded538dc79efd39d7636d9bdca83332fa234c10f6004a32f31cb18d64aa",
           "every admitted classical separator is eventually enumerated",
           "C1/SeparatorCatalogueCompleteness",
           "same",
           "accepted"
         ],
         [
-          "sha256:39033ca23109eef5d38f12265fb87d02e2fcd6febb2f0233e1a7af7e2f27e9a5",
+          "sha256:ac21dab2efef4580124794bd0d44869d2ed6966f5d8f891cdfa8e02ed97ba70d",
           "persistent finite non-separation presents the classical same-fiber relation on the covered domain",
           "C1/FiberDefinitionAdapter",
           "same",

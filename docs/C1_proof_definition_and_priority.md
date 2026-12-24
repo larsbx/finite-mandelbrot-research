@@ -68,6 +68,8 @@ forall k. not Separated_k(A,B)
 
 The adapter must verify that the separator family is exactly the family used in the classical Mandelbrot fiber definition, with on-separator cases routed to boundary-identification logic.
 
+For a catalogue of ray pairs only, the implication above is false on closures of hyperbolic components. [C1 fiber separator family](C1_fiber_separator_family.md) states the exact convention and the clause that repairs it.
+
 ### Block 5: ResidualClosureNoMissingLinks
 
 ```text
