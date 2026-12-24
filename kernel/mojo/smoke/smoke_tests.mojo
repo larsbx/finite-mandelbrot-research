@@ -46,6 +46,7 @@ from theorem_kernel.alignment_audit_status import AlignmentPolicy, canonical_ali
 from theorem_kernel.mojo_optimization_contract import OptimizationPolicy, canonical_optimization_policy, optimization_policy_valid
 from c1.proof.final_proof_object_skeleton import C1FinalProofObject, FinalProofAcceptancePolicy, canonical_final_proof_acceptance_policy, final_proof_acceptance_policy_valid, accepts_c1_final_proof_object, rejects_missing_link_final_exit, skeleton_alone_proves_c1
 from arithmetic.cert_backend import cert_backend_smoke
+from c1.theorem_tags.representative_payload_instances import representative_payload_instances_smoke
 from c1.theorem_tags.theorem_tag_payload_instances import theorem_tag_payload_instances_smoke
 from finite_exact.exact_decimal import exact_decimal_smoke
 from finite_exact.bigint_z import bigint_z_phase_one_smoke, bigint_z_phase_two_smoke, bigint_z_phase_three_smoke, bigz_long_division_smoke
@@ -325,6 +326,7 @@ def run_smoke_tests() raises -> Bool:
     _ = report.record("separated density", separated_density_smoke())
     _ = report.record("two-ray separator catalogue", two_ray_catalogue_smoke())
     _ = report.record("representative separation", representative_separation_smoke())
+    _ = report.record("representative payload instances", representative_payload_instances_smoke())
     _ = report.record("carrier density profile", carrier_density_profile_smoke())
     _ = report.record("Misiurewicz exact-type catalogue", misiurewicz_catalogue_smoke())
     _ = report.record("Misiurewicz prefix graph", misiurewicz_prefix_graph_smoke())

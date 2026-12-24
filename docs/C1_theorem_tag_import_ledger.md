@@ -153,6 +153,8 @@ Strength class: `CLASSICAL_IMPORTED_LOCAL`.
 
 Final use: allowed only after separator-catalogue adequacy is checked on the same domain.
 
+For component roots, component centers and Misiurewicz points, the instances are in [C1 representative payload instances](C1_representative_payload_instances.md). They cover that domain only.
+
 ### Known trivial-fiber classes
 
 Tag family:

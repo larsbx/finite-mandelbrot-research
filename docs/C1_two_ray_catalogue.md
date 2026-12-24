@@ -88,6 +88,6 @@ These checks test the implementation. The criterion rests on the imported theore
 1. `ComponentArcSeparator` codes, which the C1 grammar also admits, are neither decided nor enumerated here. [C1 fiber separator family](C1_fiber_separator_family.md) shows they can be replaced by a clause on closures of hyperbolic components.
 2. That note also matches this family with the classical fiber definition. Ray pairs alone do not give the fiber relation, so the clause is required.
 3. `SideWitnessExtraction` is untouched: a catalogue pair is a separator, not a decision about which side a representative lies on.
-4. The imported theorems are cited by statement. Their versions are pinned above, but they need payload instances in the theorem-tag ledger before a final proof may use them.
+4. The imported theorems are cited by statement. Their versions are pinned above. [C1 representative payload instances](C1_representative_payload_instances.md) instantiates [R] Thm. 1.1; the statements from [M] have no theorem-tag family yet, so a final proof may not use them.
 
 Absence of a separating pair from any `Cat_N` does not show that two representatives lie in one fiber.

@@ -98,22 +98,43 @@ def same_point(x: Representative, y: Representative) -> Bool:
     return x.pair == y.pair
 
 
+def common_closure(x: Representative, y: Representative) -> Bool:
+    var at_y = closures_containing(y)
+    for component in closures_containing(x):
+        if component in at_y:
+            return True
+    return False
+
+
+def separates(r: RootPair, x: Representative, y: Representative) -> Bool:
+    var a = side(r, x)
+    var b = side(r, y)
+    return a != ON_SEPARATOR and b != ON_SEPARATOR and a != b
+
+
 def separation(x: Representative, y: Representative, prefix: SeparatorPrefix) -> Separation:
     var none = RootPair(0, 1, 1)
     if not (x.valid() and y.valid()) or len(prefix.pairs) == 0:
         return Separation(REFUSED, none)
     if same_point(x, y):
         return Separation(SAME_POINT, none)
-    var at_y = closures_containing(y)
-    for component in closures_containing(x):
-        if component in at_y:
-            return Separation(COMMON_CLOSURE, none)
+    if common_closure(x, y):
+        return Separation(COMMON_CLOSURE, none)
     for r in prefix.pairs:
-        var a = side(r, x)
-        var b = side(r, y)
-        if a != ON_SEPARATOR and b != ON_SEPARATOR and a != b:
+        if separates(r, x, y):
             return Separation(SEPARATED, r)
     return Separation(UNRESOLVED, none)
+
+
+def replays(claim: Separation, x: Representative, y: Representative) -> Bool:
+    """The claimed relation holds, checked from its witness without a search. UNRESOLVED never replays."""
+    if not (x.valid() and y.valid()):
+        return False
+    if claim.verdict == SAME_POINT:
+        return same_point(x, y)
+    if claim.verdict == COMMON_CLOSURE:
+        return common_closure(x, y) and not same_point(x, y)
+    return claim.verdict == SEPARATED and claim.witness.valid() and separates(claim.witness, x, y)
 
 
 # --- the fiber relation on these representatives ------------------------------

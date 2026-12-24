@@ -65,8 +65,8 @@
       "statement": "persistent finite non-separation presents the classical same-fiber relation on the covered domain",
       "scope": "the final C1 proof object",
       "record_kind": "pending_dependency",
-      "source": "reason: scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; the relation is computed with the clause for roots, centers and Misiurewicz points, not for general parameters",
-      "leaks": "scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; the relation is computed with the clause for roots, centers and Misiurewicz points, not for general parameters"
+      "source": "reason: scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; the relation is computed with the clause, and its FiberDefinitionEquivalence payload instantiated, for roots, centers and Misiurewicz points, not for general parameters",
+      "leaks": "scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; the relation is computed with the clause, and its FiberDefinitionEquivalence payload instantiated, for roots, centers and Misiurewicz points, not for general parameters"
     },
     {
       "id": "ResidualClosureNoMissingLinks",
@@ -87,8 +87,8 @@
       "statement": "every admitted classical separator is eventually enumerated",
       "scope": "the final C1 proof object",
       "record_kind": "pending_dependency",
-      "source": "reason: scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; side witnesses for general parameters and theorem-tag payload instances are open",
-      "leaks": "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; side witnesses for general parameters and theorem-tag payload instances are open"
+      "source": "reason: scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; side witnesses for general parameters and a theorem-tag family for the imported orbit-portrait theorems are open",
+      "leaks": "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; side witnesses for general parameters and a theorem-tag family for the imported orbit-portrait theorems are open"
     },
     {
       "id": "SeparatorCatalogueSoundness",
@@ -140,8 +140,8 @@
       "statement": "every imported theorem tag the final object uses has an instantiated assumption payload",
       "scope": "the final C1 proof object",
       "record_kind": "pending_dependency",
-      "source": "reason: scaffolded: the payload schema exists, the instances do not discharge final-proof obligations yet",
-      "leaks": "scaffolded: the payload schema exists, the instances do not discharge final-proof obligations yet"
+      "source": "reason: scaffolded: landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; other tags and parameters have none",
+      "leaks": "scaffolded: landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; other tags and parameters have none"
     },
     {
       "id": "RequiredBlocksAssumed",

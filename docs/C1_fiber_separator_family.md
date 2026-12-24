@@ -133,4 +133,4 @@ Kneading sequences are eventually periodic with preperiod and period bounded by 
 
 1. Sides and closures are decided for these countably many representatives only. A general parameter, given by a box or a nest, needs its own side witness (`SideWitnessExtraction`) and closure certificate.
 2. These representatives all have trivial fibers by the cited theorems, so nothing here bears on `ResidualClosureNoMissingLinks`.
-3. The cited theorems need payload instances in the theorem-tag ledger. [F] gives sketches for Lemmas 5.1, 6.1 and 6.2 and refers to other papers for details.
+3. The cited theorems have payload instances on this domain only ([C1 representative payload instances](C1_representative_payload_instances.md)). [F] gives sketches for Lemmas 5.1, 6.1 and 6.2 and refers to other papers for details.

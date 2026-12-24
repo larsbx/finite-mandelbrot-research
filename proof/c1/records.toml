@@ -68,21 +68,21 @@ next_action = "convert side/landing checks into proof objects"
 name = "SeparatorCatalogueCompleteness"
 kind = "pending_dependency"
 statement = "every admitted classical separator is eventually enumerated"
-source_or_reason = "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; side witnesses for general parameters and theorem-tag payload instances are open"
+source_or_reason = "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; side witnesses for general parameters and a theorem-tag family for the imported orbit-portrait theorems are open"
 dependencies = []
 tags = ["status:scaffolded"]
 final_role = "every admitted classical separator is eventually enumerated"
-next_action = "extract side witnesses for parameters given by boxes or nests, and instantiate the imported theorem tags"
+next_action = "extract side witnesses for parameters given by boxes or nests, and add a theorem-tag family for the orbit-portrait imports"
 
 [[record]]
 name = "FiberDefinitionAdapter"
 kind = "pending_dependency"
 statement = "persistent finite non-separation presents the classical same-fiber relation on the covered domain"
-source_or_reason = "scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; the relation is computed with the clause for roots, centers and Misiurewicz points, not for general parameters"
+source_or_reason = "scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; the relation is computed with the clause, and its FiberDefinitionEquivalence payload instantiated, for roots, centers and Misiurewicz points, not for general parameters"
 dependencies = []
 tags = ["status:scaffolded"]
 final_role = "persistent finite non-separation presents the classical same-fiber relation on the covered domain"
-next_action = "instantiate the FiberDefinitionEquivalence payload on that domain, then extend the domain"
+next_action = "extend the domain beyond representatives given by finite ray data"
 
 [[record]]
 name = "ResidualClosureNoMissingLinks"
@@ -128,11 +128,11 @@ next_action = "enumerate accepted theorem families and assumptions"
 name = "TheoremTagPayloadInstances"
 kind = "pending_dependency"
 statement = "every imported theorem tag the final object uses has an instantiated assumption payload"
-source_or_reason = "scaffolded: the payload schema exists, the instances do not discharge final-proof obligations yet"
+source_or_reason = "scaffolded: landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; other tags and parameters have none"
 dependencies = []
 tags = ["status:scaffolded"]
 final_role = "imported tags used by the final object carry instantiated payloads"
-next_action = "instantiate the payloads the import ledger and the schemas describe"
+next_action = "add an orbit-portrait tag family, then instantiate the remaining families of the import ledger"
 
 [[record]]
 name = "TheoremTagImportLedger"
