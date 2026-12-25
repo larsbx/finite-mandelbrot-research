@@ -18,6 +18,8 @@ struct AssumptionPayloadKind(ImplicitlyCopyable):
     def yoccoz_puzzle() -> Self: return Self(3)
     @staticmethod
     def apriori_bounds() -> Self: return Self(4)
+    @staticmethod
+    def orbit_portrait() -> Self: return Self(5)
 
 
 struct PayloadConclusionKind(ImplicitlyCopyable):
@@ -35,6 +37,8 @@ struct PayloadConclusionKind(ImplicitlyCopyable):
     def class_specific_trivial_fiber() -> Self: return Self(3)
     @staticmethod
     def boundary_equality_adapter() -> Self: return Self(4)
+    @staticmethod
+    def ray_pairing() -> Self: return Self(5)
 
 
 struct PayloadStrengthClass(ImplicitlyCopyable):
@@ -93,11 +97,11 @@ struct TheoremTagPayload(ImplicitlyCopyable):
 
 
 def allowed_payload_kind(kind: AssumptionPayloadKind) -> Bool:
-    return kind.code >= 0 and kind.code <= 4
+    return kind.code >= 0 and kind.code <= 5
 
 
 def allowed_payload_conclusion(kind: PayloadConclusionKind) -> Bool:
-    return kind.code >= 0 and kind.code <= 4
+    return kind.code >= 0 and kind.code <= 5
 
 
 def allowed_payload_strength(strength: PayloadStrengthClass) -> Bool:

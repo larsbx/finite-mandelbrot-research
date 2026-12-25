@@ -87,8 +87,8 @@
       "statement": "every admitted classical separator is eventually enumerated",
       "scope": "the final C1 proof object",
       "record_kind": "pending_dependency",
-      "source": "reason: scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; side witnesses for general parameters and a theorem-tag family for the imported orbit-portrait theorems are open",
-      "leaks": "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; side witnesses for general parameters and a theorem-tag family for the imported orbit-portrait theorems are open"
+      "source": "reason: scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; the imported orbit-portrait and landing theorems have theorem-tag payloads there; side witnesses for general parameters are open",
+      "leaks": "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; the imported orbit-portrait and landing theorems have theorem-tag payloads there; side witnesses for general parameters are open"
     },
     {
       "id": "SeparatorCatalogueSoundness",
@@ -140,8 +140,8 @@
       "statement": "every imported theorem tag the final object uses has an instantiated assumption payload",
       "scope": "the final C1 proof object",
       "record_kind": "pending_dependency",
-      "source": "reason: scaffolded: landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; other tags and parameters have none",
-      "leaks": "scaffolded: landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; other tags and parameters have none"
+      "source": "reason: scaffolded: orbit-portrait, landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; other tags and parameters have none",
+      "leaks": "scaffolded: orbit-portrait, landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; other tags and parameters have none"
     },
     {
       "id": "RequiredBlocksAssumed",

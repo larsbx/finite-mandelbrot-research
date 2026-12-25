@@ -68,11 +68,11 @@ next_action = "convert side/landing checks into proof objects"
 name = "SeparatorCatalogueCompleteness"
 kind = "pending_dependency"
 statement = "every admitted classical separator is eventually enumerated"
-source_or_reason = "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; side witnesses for general parameters and a theorem-tag family for the imported orbit-portrait theorems are open"
+source_or_reason = "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; the imported orbit-portrait and landing theorems have theorem-tag payloads there; side witnesses for general parameters are open"
 dependencies = []
 tags = ["status:scaffolded"]
 final_role = "every admitted classical separator is eventually enumerated"
-next_action = "extract side witnesses for parameters given by boxes or nests, and add a theorem-tag family for the orbit-portrait imports"
+next_action = "extract side witnesses for parameters given by boxes or nests"
 
 [[record]]
 name = "FiberDefinitionAdapter"
@@ -128,11 +128,11 @@ next_action = "enumerate accepted theorem families and assumptions"
 name = "TheoremTagPayloadInstances"
 kind = "pending_dependency"
 statement = "every imported theorem tag the final object uses has an instantiated assumption payload"
-source_or_reason = "scaffolded: landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; other tags and parameters have none"
+source_or_reason = "scaffolded: orbit-portrait, landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; other tags and parameters have none"
 dependencies = []
 tags = ["status:scaffolded"]
 final_role = "imported tags used by the final object carry instantiated payloads"
-next_action = "add an orbit-portrait tag family, then instantiate the remaining families of the import ledger"
+next_action = "pin second sources for the sketched lemmas, then instantiate the remaining families of the import ledger"
 
 [[record]]
 name = "TheoremTagImportLedger"

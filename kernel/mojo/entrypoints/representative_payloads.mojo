@@ -1,6 +1,7 @@
 # representative_payloads.mojo
 #
-# Prints, for each listed representative, the ray type its payloads carry and
+# Prints, for each component of ray period at most PERIOD, its portrait type and
+# whether the orbit-portrait import is admitted; for each listed representative, the ray type its payloads carry and
 # whether the landing and trivial-fiber imports are admitted; then, for two
 # search bounds, how many fiber-definition payloads on pairs are admitted
 # (pixi run representative-payloads). See
@@ -9,7 +10,7 @@
 from c1.separator.component_roots import root_pairs
 from c1.separator.representative_separation import CENTER, MISIUREWICZ, ROOT, Representative, SeparatorPrefix
 from c1.theorem_tags.representative_payload_instances import (
-    fiber_relation_payload, landing_payload, trivial_fiber_payload,
+    fiber_relation_payload, landing_payload, portrait_payload, trivial_fiber_payload,
 )
 from dynamics.ray_address import RayAddr
 
@@ -28,6 +29,12 @@ def main() raises:
     var listed = List[Representative]()
     for period in range(1, PERIOD + 1):
         for p in root_pairs(period):
+            var portrait = portrait_payload(p)
+            print(
+                "portrait:" + String(p.lo) + "," + String(p.hi) + "/" + String(p.den()),
+                portrait.portrait.orbit_period, portrait.portrait.ray_period, portrait.portrait.valence,
+                "paired" if portrait.admissible() else "-",
+            )
             listed.append(Representative(ROOT, p))
             listed.append(Representative(CENTER, p))
     for den in range(2, DENOMINATOR + 1, 2):

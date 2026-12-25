@@ -30,7 +30,7 @@ from certificates.c_minus_2.bigq_certificate_incidence import bigq_certificate_i
 from c1.proof.final_proof_block_ledger import FinalEvidencePolicy, canonical_final_evidence_policy, final_evidence_policy_valid, final_ledger_ready_for_c1, current_priority_block, next_immediate_block
 from c1.residual.residual_closure_no_missing_links import FinalExitKind, accepted_final_exit, rejected_final_exit
 from c1.theorem_tags.theorem_tag_assumption_payloads import AssumptionPayloadKind, PayloadConclusionKind, PayloadStrengthClass, allowed_payload_kind, allowed_payload_conclusion, allowed_payload_strength, theorem_tag_payload_admissible, rational_parameter_ray_landing_payload_scaffold, fiber_definition_payload_scaffold, generic_mlc_payload_rejected, bounded_search_payload_rejected
-from c1.theorem_tags.theorem_tag_import_ledger import ImportConclusionKind, ImportStrengthClass, ImportStatus, allowed_conclusion_kind, allowed_strength_class, forbidden_strength_class, rational_parameter_ray_landing_tag_ready, fiber_definition_equivalence_tag_ready, known_trivial_fiber_class_tag_ready, tuning_kneading_substitution_tag_ready, harmonic_measure_fibre_triviality_tag_ready, harmonic_measure_tag_discharges_a_named_pair, theorem_tag_admissible_for_final
+from c1.theorem_tags.theorem_tag_import_ledger import ImportConclusionKind, ImportStrengthClass, ImportStatus, allowed_conclusion_kind, allowed_strength_class, forbidden_strength_class, rational_parameter_ray_landing_tag_ready, fiber_definition_equivalence_tag_ready, known_trivial_fiber_class_tag_ready, tuning_kneading_substitution_tag_ready, harmonic_measure_fibre_triviality_tag_ready, orbit_portrait_ray_pairing_tag_ready, harmonic_measure_tag_discharges_a_named_pair, theorem_tag_admissible_for_final
 from c1.residual.residual_directive_carrier import residual_directive_carrier_smoke
 from c1.carrier.carrier_density_profile import carrier_density_profile_smoke
 from c1.separator.separated_density import separated_density_smoke
@@ -169,6 +169,8 @@ def test_typed_theorem_import_kinds() -> Bool:
         not theorem_tag_admissible_for_final(tuning_kneading_substitution_tag_ready()) and
         allowed_conclusion_kind(ImportConclusionKind.harmonic_measure_fibre_triviality()) and
         not theorem_tag_admissible_for_final(harmonic_measure_fibre_triviality_tag_ready()) and
+        allowed_conclusion_kind(ImportConclusionKind.orbit_portrait_ray_pairing()) and
+        not theorem_tag_admissible_for_final(orbit_portrait_ray_pairing_tag_ready()) and
         not harmonic_measure_tag_discharges_a_named_pair() and
         ImportStatus.checked().code != ImportStatus.scaffolded().code
     )

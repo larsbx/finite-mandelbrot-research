@@ -45,6 +45,25 @@ Accepted use: landing and separator interpretation for the named rational-ray fa
 
 Rejected use: proving local connectivity, triviality of every fiber, or residual closure.
 
+### OrbitPortraitPayload
+
+Used for reading a periodic ray pair as the root of one hyperbolic component.
+
+Required finite fields:
+
+```text
+ray_pair_with_exact_ray_period
+formal_portrait_conditions
+characteristic_arc_check
+orbit_period_and_valence
+source_theorem_family
+adapter_to_component_root
+```
+
+Accepted use: co-landing, wakes and component names for the given periodic pair.
+
+Rejected use: any statement about a parameter not named by a periodic ray pair.
+
 ### FiberDefinitionPayload
 
 Used for imports connecting rational-ray separation data to the classical fiber relation.
@@ -175,5 +194,5 @@ the ledger gives it.
 ## Instances on the representative domain
 
 [C1 representative payload instances](C1_representative_payload_instances.md) instantiates
-`RationalParameterRayLanding`, `KnownTrivialFiberClass` and `FiberDefinitionEquivalence` for
+`OrbitPortraitRayPairing`, `RationalParameterRayLanding`, `KnownTrivialFiberClass` and `FiberDefinitionEquivalence` for
 component roots, component centers and Misiurewicz points, with source versions pinned.
