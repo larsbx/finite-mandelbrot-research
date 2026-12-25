@@ -25,6 +25,8 @@ struct ImportConclusionKind(ImplicitlyCopyable):
     def tuning_kneading_substitution() -> Self: return Self(7)
     @staticmethod
     def harmonic_measure_fibre_triviality() -> Self: return Self(8)
+    @staticmethod
+    def orbit_portrait_ray_pairing() -> Self: return Self(9)
 
 
 struct ImportStrengthClass(ImplicitlyCopyable):
@@ -83,7 +85,7 @@ struct TheoremTagRecord(ImplicitlyCopyable):
 
 
 def allowed_conclusion_kind(kind: ImportConclusionKind) -> Bool:
-    return kind.code >= 0 and kind.code <= 8
+    return kind.code >= 0 and kind.code <= 9
 
 
 def allowed_strength_class(strength_class: ImportStrengthClass) -> Bool:
@@ -207,6 +209,22 @@ def tuning_kneading_substitution_tag_ready() -> TheoremTagRecord:
         False,
         True,
         ImportStrengthClass.classical_class_specific(),
+        ImportStatus.scaffolded(),
+    )
+
+
+def orbit_portrait_ray_pairing_tag_ready() -> TheoremTagRecord:
+    # docs/C1_theorem_tag_import_ledger.md: periodic parameter rays pair up by
+    # orbit portraits. Scaffolded: the payload is supplied per ray pair by
+    # representative_payload_instances.mojo.
+    return TheoremTagRecord(
+        "OrbitPortraitRayPairing",
+        True,
+        True,
+        ImportConclusionKind.orbit_portrait_ray_pairing(),
+        False,
+        True,
+        ImportStrengthClass.classical_local(),
         ImportStatus.scaffolded(),
     )
 

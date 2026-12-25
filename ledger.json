@@ -216,7 +216,7 @@
       ]
     },
     "SeparatorCatalogueCompleteness": {
-      "id": "sha256:f2646dc7efec50511e2eeb6f15a224b6af91646627795f235d65442d3e28bb34",
+      "id": "sha256:b9624684eaa77e408235b1a82c4c790ba1802e6eed80ddc7fa3ab44b8eab3b2f",
       "kind": "pending_dependency",
       "statement": "every admitted classical separator is eventually enumerated",
       "scope": "the final C1 proof object",
@@ -224,7 +224,7 @@
       "evidence": [
         [
           "reason",
-          "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; side witnesses for general parameters and a theorem-tag family for the imported orbit-portrait theorems are open"
+          "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; the imported orbit-portrait and landing theorems have theorem-tag payloads there; side witnesses for general parameters are open"
         ]
       ],
       "tags": [
@@ -310,7 +310,7 @@
       ]
     },
     "TheoremTagPayloadInstances": {
-      "id": "sha256:40fc7b74ae3e224a9e511b01029e2b34a6810f1fb5f3a55bf02326093f153e4a",
+      "id": "sha256:fae6d484b61037163928f799ff013bbae224b6042083661368afa2582b0ff6fc",
       "kind": "pending_dependency",
       "statement": "every imported theorem tag the final object uses has an instantiated assumption payload",
       "scope": "the final C1 proof object",
@@ -318,7 +318,7 @@
       "evidence": [
         [
           "reason",
-          "scaffolded: landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; other tags and parameters have none"
+          "scaffolded: orbit-portrait, landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; other tags and parameters have none"
         ]
       ],
       "tags": [
@@ -362,7 +362,7 @@
       "tags": []
     },
     "C1": {
-      "id": "sha256:4af461827dbfdbfdd8d3b1c82f2ba67ded1ecc97cca1955ba38e76531225d2cc",
+      "id": "sha256:1b166e43d47fe116ffe703d74acf794d1103808a3e26074dda9f28be7da2dd1f",
       "kind": "pending_dependency",
       "statement": "the C1 proof object is accepted",
       "scope": "the final C1 proof object",
@@ -375,7 +375,7 @@
           "accepted"
         ],
         [
-          "sha256:f2646dc7efec50511e2eeb6f15a224b6af91646627795f235d65442d3e28bb34",
+          "sha256:b9624684eaa77e408235b1a82c4c790ba1802e6eed80ddc7fa3ab44b8eab3b2f",
           "every admitted classical separator is eventually enumerated",
           "C1/SeparatorCatalogueCompleteness",
           "same",
@@ -417,7 +417,7 @@
           "accepted"
         ],
         [
-          "sha256:40fc7b74ae3e224a9e511b01029e2b34a6810f1fb5f3a55bf02326093f153e4a",
+          "sha256:fae6d484b61037163928f799ff013bbae224b6042083661368afa2582b0ff6fc",
           "every imported theorem tag the final object uses has an instantiated assumption payload",
           "C1/TheoremTagPayloadInstances",
           "same",

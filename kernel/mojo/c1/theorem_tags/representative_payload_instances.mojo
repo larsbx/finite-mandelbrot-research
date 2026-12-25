@@ -1,8 +1,8 @@
 # representative_payload_instances.mojo
 #
 # Theorem-tag payload instances for the representatives of
-# c1/separator/representative_separation.mojo: ray landing, trivial fiber, and
-# the fiber definition on a pair. Each instance pins the statement it imports
+# c1/separator/representative_separation.mojo: the orbit portrait of a component
+# root, ray landing, trivial fiber, and the fiber definition on a pair. Each instance pins the statement it imports
 # and carries a finite witness that is recomputed on checking, so no field is
 # accepted because it was declared. The analytic theorems are imported, not
 # reproved. Scope and sources: docs/C1_representative_payload_instances.md.
@@ -12,7 +12,7 @@ from c1.separator.representative_separation import (
     CENTER, COMMON_CLOSURE, MISIUREWICZ, ROOT, Representative, SAME_POINT, SEPARATED, Separation, SeparatorPrefix,
     UNRESOLVED, replays, separation,
 )
-from c1.separator.two_ray_catalogue import _orbit
+from c1.separator.two_ray_catalogue import _orbit, _portrait_classes
 from c1.theorem_tags.theorem_tag_assumption_payloads import (
     AssumptionPayloadKind, PayloadConclusionKind, PayloadStrengthClass, TheoremTagPayload,
     theorem_tag_payload_admissible,
@@ -22,6 +22,8 @@ from c1.theorem_tags.theorem_tag_import_ledger import (
 )
 from dynamics.ray_address import RayAddr
 
+comptime PORTRAITS_VERSION = "arXiv:math/9905169v1"
+comptime PORTRAITS_SHA256 = "3cd967a197726c4f6629089f2dd2df209c9e2fb67733f7fd853e9bfda648ab5c"
 comptime RAYS_VERSION = "arXiv:math/9711213v2"
 comptime RAYS_SHA256 = "3581efcf5668b9bb769ec43b26d41307af7cb2e9db99add587c95ec09d9ebceb"
 comptime FIBERS_VERSION = "arXiv:math/9902155v1"
@@ -72,6 +74,41 @@ struct RayType(ImplicitlyCopyable, Equatable):
         return not self == other
 
 
+struct PortraitType(ImplicitlyCopyable, Equatable):
+    """Orbit period, ray period and rays per orbit point of an orbit portrait."""
+    var orbit_period: Int
+    var ray_period: Int
+    var valence: Int
+
+    def __init__(out self, orbit_period: Int, ray_period: Int, valence: Int):
+        self.orbit_period = orbit_period
+        self.ray_period = ray_period
+        self.valence = valence
+
+    def __eq__(self, other: Self) -> Bool:
+        return (
+            self.orbit_period == other.orbit_period and self.ray_period == other.ray_period and
+            self.valence == other.valence
+        )
+
+    def __ne__(self, other: Self) -> Bool:
+        return not self == other
+
+    def primitive_or_satellite(self) -> Bool:
+        """The two cases that exist besides the zero portrait of ray period one."""
+        var primitive = self.ray_period == self.orbit_period and self.valence == 2
+        var satellite = self.ray_period > self.orbit_period and self.valence * self.orbit_period == self.ray_period
+        return primitive or satellite or self == PortraitType(1, 1, 1)
+
+
+def portrait_type(p: RootPair) -> PortraitType:
+    """The type of the portrait a valid pair generates; (0, 1) names the zero portrait."""
+    if p.period == 1:
+        return PortraitType(1, 1, 1)
+    var classes = _portrait_classes(_orbit(p.lo, p.den()), _orbit(p.hi, p.den()))
+    return PortraitType(len(classes), p.period, len(classes[0]))
+
+
 def naming_ray_type(x: Representative) -> RayType:
     """The type of the ray that names a valid x; a component is named by the lower ray at its root."""
     var num = x.ray.num if x.kind == MISIUREWICZ else x.pair.lo
@@ -87,10 +124,17 @@ def naming_ray_type(x: Representative) -> RayType:
 # --- the pinned statements ----------------------------------------------------
 
 
+def portrait_statement() -> PinnedStatement:
+    return PinnedStatement(
+        PORTRAITS_VERSION, PORTRAITS_SHA256, "Thms. 1.2, 1.5, 2.4, Lemmas 2.6, 2.7, 6.1-6.3, Cors. 5.4, 5.5",
+        "periodic parameter rays", False,
+    )
+
+
 def landing_statement(kind: Int) -> PinnedStatement:
     if kind == MISIUREWICZ:
         return PinnedStatement(
-            RAYS_VERSION, RAYS_SHA256, "Thm. 1.1 (3), (4)", "strictly preperiodic parameter rays", False
+            RAYS_VERSION, RAYS_SHA256, "Thm. 1.1 (3), (4), proof of Lemma 4.1", "strictly preperiodic parameter rays", False
         )
     return PinnedStatement(RAYS_VERSION, RAYS_SHA256, "Thm. 1.1 (1), (2)", "periodic parameter rays", False)
 
@@ -113,6 +157,28 @@ def fiber_definition_statement() -> PinnedStatement:
 # --- instances ----------------------------------------------------------------
 
 
+struct PortraitPayload(Copyable):
+    """The two rays of `pair` land together at the root of one component, and pair with no other ray."""
+    var statement: PinnedStatement
+    var pair: RootPair
+    var portrait: PortraitType
+
+    def __init__(out self, statement: PinnedStatement, pair: RootPair, portrait: PortraitType):
+        self.statement = statement.copy()
+        self.pair = pair
+        self.portrait = portrait
+
+    def scope_checked(self) -> Bool:
+        """`valid` replays the four portrait conditions and that the pair bounds the shortest arc."""
+        return (
+            self.statement == portrait_statement() and self.pair.valid() and
+            self.portrait == portrait_type(self.pair) and self.portrait.primitive_or_satellite()
+        )
+
+    def admissible(self) -> Bool:
+        return _portrait_import(self.scope_checked())
+
+
 struct RepresentativePayload(Copyable):
     """A theorem about one representative. `conclusion` is LANDING or TRIVIAL_FIBER."""
     var conclusion: Int
@@ -133,6 +199,8 @@ struct RepresentativePayload(Copyable):
         if not self.representative.valid() or self.ray_type != naming_ray_type(self.representative):
             return False
         var kind = self.representative.kind
+        if kind != MISIUREWICZ and not portrait_payload(self.representative.pair).admissible():
+            return False
         if self.conclusion == LANDING:
             # No ray lands at a center.
             return kind != CENTER and self.statement == landing_statement(kind)
@@ -157,6 +225,14 @@ struct FiberRelationPayload(Copyable):
         self.second = second
         self.claim = claim
 
+    def naming_imports_checked(self) -> Bool:
+        """Each name denotes one parameter: by its orbit portrait, or by the landing of its ray."""
+        for x in [self.first, self.second]:
+            var named = landing_payload(x).admissible() if x.kind == MISIUREWICZ else portrait_payload(x.pair).admissible()
+            if not named:
+                return False
+        return True
+
     def separator_import_checked(self) -> Bool:
         """The rays of a separating pair need their own landing import."""
         return self.claim.verdict != SEPARATED or landing_payload(Representative(ROOT, self.claim.witness)).admissible()
@@ -165,11 +241,16 @@ struct FiberRelationPayload(Copyable):
         return (
             self.statement == fiber_definition_statement() and
             replays(self.claim, self.first, self.second) and
+            self.naming_imports_checked() and
             self.separator_import_checked()
         )
 
     def admissible(self) -> Bool:
         return _fiber_definition_import(self.scope_checked(), self.claim.verdict == UNRESOLVED)
+
+
+def portrait_payload(p: RootPair) -> PortraitPayload:
+    return PortraitPayload(portrait_statement(), p, portrait_type(p) if p.valid() else PortraitType(0, 0, 0))
 
 
 def landing_payload(x: Representative) -> RepresentativePayload:
@@ -200,6 +281,20 @@ def _record(name: String, kind: ImportConclusionKind, strength: ImportStrengthCl
     return TheoremTagRecord(
         name, True, checked, kind, checked, True, strength,
         ImportStatus.checked() if checked else ImportStatus.scaffolded(),
+    )
+
+
+def _portrait_import(checked: Bool) -> Bool:
+    return _import(
+        _record(
+            "OrbitPortraitRayPairing", ImportConclusionKind.orbit_portrait_ray_pairing(),
+            ImportStrengthClass.classical_local(), checked,
+        ),
+        TheoremTagPayload(
+            "OrbitPortraitRayPairing", AssumptionPayloadKind.orbit_portrait(),
+            PayloadConclusionKind.ray_pairing(), PayloadStrengthClass.local_landing(),
+            checked, True, True, True, True, False, False,
+        ),
     )
 
 
@@ -270,6 +365,21 @@ def representative_payload_instances_smoke() -> Bool:
         if not trivial_fiber_payload(x).admissible() or landing_payload(x).admissible() != (x.kind != CENTER):
             return False
     if naming_ray_type(branch) != RayType(3, 3) or naming_ray_type(tip) != RayType(1, 1):
+        return False
+    # Portraits: zero, satellite, primitive, and a satellite of valence three.
+    if portrait_type(RootPair(0, 1, 1)) != PortraitType(1, 1, 1) or portrait_type(basilica) != PortraitType(1, 2, 2):
+        return False
+    if portrait_type(RootPair(3, 4, 3)) != PortraitType(3, 3, 2) or portrait_type(RootPair(1, 2, 3)) != PortraitType(1, 3, 3):
+        return False
+    for p in [RootPair(0, 1, 1), basilica, RootPair(3, 4, 3), RootPair(1, 2, 3)]:
+        if not portrait_payload(p).admissible():
+            return False
+    # Rejected: rays of one portrait that do not bound its shortest arc, a wrong type, another source.
+    if portrait_payload(RootPair(1, 4, 3)).admissible():
+        return False
+    if PortraitPayload(portrait_statement(), basilica, PortraitType(2, 2, 2)).admissible():
+        return False
+    if PortraitPayload(landing_statement(ROOT), basilica, PortraitType(1, 2, 2)).admissible():
         return False
     # Rejected: a periodic ray as Misiurewicz point, a wrong ray type, a statement about another class.
     if trivial_fiber_payload(Representative(RayAddr(1, 3))).admissible():

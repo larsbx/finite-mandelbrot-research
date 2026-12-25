@@ -42,6 +42,7 @@ RenormalizationWithAprioriBounds
 BoundaryIdentificationSoundness
 TuningKneadingSubstitution
 HarmonicMeasureAlmostEveryFibreTrivial
+OrbitPortraitRayPairing
 ```
 
 Any other conclusion kind is rejected by the final proof checker until added to this ledger with source, scope, assumptions, and strength classification.
@@ -97,6 +98,34 @@ record is `rational_parameter_ray_landing_c_minus_2_tag_checked()`. That record
 is admissible only when the consumer also validates the concrete source payload
 and the proof-grade landing-target association; the checked record by itself is
 not a landing proof.
+
+### Orbit-portrait ray pairing
+
+Tag family:
+
+```text
+OrbitPortraitRayPairing
+```
+
+Source family: orbit portraits of quadratic polynomials: J. Milnor, *Periodic orbits, external rays and the Mandelbrot set*, arXiv:math/9905169v1, Thms. 1.2, 1.5, 2.4, Lemmas 2.6, 2.7, 6.1-6.3, Cors. 5.4, 5.5.
+
+Covered class: periodic parameter rays of the quadratic family.
+
+Conclusion kind: `OrbitPortraitRayPairing`: the two rays bounding the characteristic arc of a formal orbit portrait land together at a parabolic parameter, the root of exactly one hyperbolic component whose period is the ray period; every nonzero periodic ray is in exactly one such pair, and no third periodic ray lands there.
+
+Assumption payload:
+
+```text
+ray_pair
+formal_portrait_conditions_replayed
+characteristic_arc_replayed
+orbit_period_ray_period_valence
+portrait_theorem_source
+```
+
+Strength class: `CLASSICAL_IMPORTED_LOCAL`.
+
+Final use: allowed to read a finite ray pair as one parameter, one component and one separator. It says nothing about a parameter that is not named by a periodic ray pair, and it cannot be used as a residual exit. Its source outlines tuning (its sections 7 and 8) partly without proofs; no statement from those sections is imported.
 
 ### Rational-ray separator interpretation
 

@@ -36,6 +36,7 @@ def test_allowed_conclusion_kinds_are_explicit_in_doc_and_mojo():
         "BoundaryIdentificationSoundness",
         "TuningKneadingSubstitution",
         "HarmonicMeasureAlmostEveryFibreTrivial",
+        "OrbitPortraitRayPairing",
     ]:
         assert kind in text
     assert "allowed_conclusion_kind" in text
@@ -51,6 +52,14 @@ def test_tuning_kneading_substitution_tag_is_class_specific_and_scaffolded():
     section = doc[doc.index("### Tuning as a kneading substitution"):doc.index("## Forbidden imports")]
     for field in ["centre_address", "period", "kneading_prefix", "continuation_rule_source", "tuning_theorem_source", "angle_tuning_instances_checked", "adapter_domain_matches"]:
         assert field in section
+    assert "cannot be used as a residual exit" in section
+
+
+def test_orbit_portrait_tag_is_local_scaffolded_and_no_residual_exit():
+    src, doc = body(SRC), body(DOC)
+    block = src[src.index("def orbit_portrait_ray_pairing_tag_ready"):src.index("def harmonic_measure_fibre_triviality_tag_ready")]
+    assert "ImportStrengthClass.classical_local()" in block and "ImportStatus.scaffolded()" in block
+    section = doc[doc.index("### Orbit-portrait ray pairing"):doc.index("### Rational-ray separator interpretation")]
     assert "cannot be used as a residual exit" in section
 
 

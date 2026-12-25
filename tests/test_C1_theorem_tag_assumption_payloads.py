@@ -29,6 +29,7 @@ def test_payload_document_lists_import_payload_kinds():
     text = body(DOC)
     for kind in [
         "RationalParameterRayLandingPayload",
+        "OrbitPortraitPayload",
         "FiberDefinitionPayload",
         "KnownTrivialFiberPayload",
         "YoccozPuzzlePayload",
