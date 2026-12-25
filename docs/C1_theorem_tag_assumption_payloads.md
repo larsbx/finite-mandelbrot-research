@@ -171,3 +171,9 @@ The source-scope checks first ran on a checked Int64 path, since retired; the
 BigZ/Q replay reproduces its verdicts exactly. These payload instances are not
 a C1 proof, and the `TheoremTagPayloadInstances` proof block keeps the status
 the ledger gives it.
+
+## Instances on the representative domain
+
+[C1 representative payload instances](C1_representative_payload_instances.md) instantiates
+`RationalParameterRayLanding`, `KnownTrivialFiberClass` and `FiberDefinitionEquivalence` for
+component roots, component centers and Misiurewicz points, with source versions pinned.

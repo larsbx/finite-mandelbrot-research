@@ -2,7 +2,7 @@
 
 Status: matching statement between the computed two-ray catalogue and the classical fiber definition. `SeparatorCatalogueCompleteness` and `FiberDefinitionAdapter` stay `SCAFFOLDED`; no theorem tag or proof status changes. C1 is not proved.
 
-The computed part is `kernel/mojo/c1/separator/root_separation.mojo`, with reference `reference/python/c1/root_separation_reference.py`.
+The computed part is `kernel/mojo/c1/separator/representative_separation.mojo`, over `component_roots.mojo`, with reference `reference/python/c1/representative_separation_reference.py`.
 
 ## Source and convention
 
@@ -77,19 +77,60 @@ The right side is not proved here. This restates the open problem over a family 
 
 Pairs with `H(c,c')` leave through the existing trivial-fiber exit, class "closure of a hyperbolic component". They are not separations by a catalogue entry and must not be recorded as such.
 
-## Computed case: roots
+## Computed case: roots, centers and Misiurewicz points
 
-Milnor (*Periodic orbits, external rays and the Mandelbrot set*, arXiv:math/9905169v1, Thms. 1.2, 1.5, Lemma 6.3) puts periodic pairs, their roots and hyperbolic components in bijection. Ray period one is the pair `(0, 1)`, root `1/4`. For a root both sides of the proposition are finite data:
+Sources: [M] and [R] as pinned in [C1 two-ray separator catalogue](C1_two_ray_catalogue.md), and [F] above.
 
-- pair `R` separates the roots of `P` and `Q` iff `R` is neither, and its arc contains exactly one of their arcs;
-- the root of `P` lies in the closure of its own component and, when its orbit period `p` is less than its ray period, of exactly one other, of period `p` (Milnor, Lemmas 6.1, 6.2). That other is the narrowest pair of ray period `p` around `P`. *Proof.* The other component `K` has the root of `P` on its boundary, so the arc of `K` contains that of `P`. If a pair `R'` of ray period `p` lay strictly between, the open wake of `R'` would contain the root of `P`, so it would meet `K`. As `K` is connected and misses the boundary of that wake, `K` and its root would lie inside it or on its root, contradicting that the arc of `K` is strictly wider. []
+A *representative* is finite data naming one parameter:
 
-`root_separation` returns `SEPARATED` with a witness, `COMMON_CLOSURE`, `SAME_ROOT`, or `UNRESOLVED` at its period bound. `UNRESOLVED` is not a verdict.
+- a **root** or a **center**, named by the periodic ray pair `P` at the root of its component. Periodic pairs, their roots and hyperbolic components are in bijection ([M] Thms. 1.2, 1.5, Lemma 6.3). Ray period one is the pair `(0, 1)`, root `1/4`;
+- a **Misiurewicz point**, named by any strictly preperiodic ray `x` landing on it. Two rays name one point iff they are equal or co-landing.
 
-Evidence, over all 1378 pairs of distinct roots of ray period at most six and separating pairs of period at most ten: 1303 are separated, 75 share a closure, none is both and none neither. For ray periods at most five the kernel and the reference agree line for line.
+For these both sides of the proposition are finite data.
+
+### Side of a periodic pair
+
+Let `R = (a, b)` be a periodic pair other than `(0, 1)`. Its wake is the side with rays in the open arc `(a, b)`.
+
+| Representative | In the wake of `R` iff | On `R` iff |
+| --- | --- | --- |
+| Misiurewicz, ray `x` | `a < x < b` | never |
+| center of `P` | `R = P`, or the arc of `R` contains that of `P` | never |
+| root of `P` | the arc of `R` strictly contains that of `P` | `R = P` |
+
+*Proof.* A Misiurewicz point is not parabolic, so it and its ray miss `R`; the two form a connected set, which lies on the side of its angle. The same argument with a ray of `P` settles the root when `R != P`, since distinct pairs have distinct roots. A component is disjoint from `R` and has its root on its boundary, so for `R != P` center and root are on one side. For `R = P` the component lies in the wake ([M] Lemmas 6.1, 6.2). []
+
+The pair `(0, 1)` has every representative in its wake except its own root, so it never separates.
+
+### Common closure
+
+- A Misiurewicz point is in the closure of no hyperbolic component ([F] Cor. 5.5).
+- A center is in the closure of its own component only, since components are open and disjoint.
+- The root of `P` lies in the closure of its own component and, when its orbit period `p` is less than its ray period, of exactly one other, of period `p` ([M] Lemmas 6.1, 6.2). That other is the narrowest pair of ray period `p` around `P`. *Proof.* The other component `K` has the root of `P` on its boundary, so the arc of `K` contains that of `P`. If a pair `R'` of ray period `p` lay strictly between, the open wake of `R'` would contain the root of `P`, so it would meet `K`. As `K` is connected and misses the boundary of that wake, `K` and its root would lie inside it or on its root, contradicting that the arc of `K` is strictly wider. []
+
+### The search decides, and when it is bounded
+
+`separation` returns `SAME_POINT`, `COMMON_CLOSURE`, `SEPARATED` with a witness, or `UNRESOLVED` at its period bound. The first is the only one that certifies one fiber; the next two certify different fibers. `UNRESOLVED` is not a verdict.
+
+**Corollary.** For two representatives, the search over all periods terminates.
+
+*Proof.* Every representative has a trivial fiber ([F] Cor. 5.3, Thm. 6.4). If they are distinct with no common closure, the proposition gives a separating periodic pair, of some finite period. []
+
+**Lemma (kneading bound).** Let `x < y` in `(0, 1)` be strictly preperiodic with kneading sequences that differ at entry `n`. Then a periodic pair whose ray period divides `n` separates their Misiurewicz points.
+
+*Proof.* As the angle varies, entry `n` flips exactly at the nonzero angles whose period divides `n` ([R], after Def. 3.8). So an odd number of them lies in `(x, y)`. They come in pairs of equal period ([M] Cor. 5.5), so some pair has exactly one ray in `(x, y)`, hence exactly one of `x`, `y` in its arc. []
+
+Kneading sequences are eventually periodic with preperiod and period bounded by those of the ray ([R] Lemma 4.1), so if they differ, they do so within `max(l, l') + k + k'` entries (Fine-Wilf). This is an explicit bound. Different points can share a kneading sequence, for example the landing points of `x` and `1 - x` when these are not real. For those, and for pairs with a root or center, termination is proved here but no explicit bound is.
+
+### Evidence
+
+- Roots of ray period at most six, bound ten: of 1378 pairs, 1303 are separated, 75 share a closure, none is both and none neither.
+- Roots and centers of ray period at most five with Misiurewicz rays of denominator at most thirty, bound ten: all 10731 pairs are decided, and no pair with one point or a common closure is separated.
+- The Misiurewicz sides equal a dynamical test that does not use the order of parameter rays: `R` has the point of `x` in its wake iff its two dynamic rays have equal itineraries against `{x/2, (x+1)/2}` ([M] Thm. 1.2 and Lemma 2.8, [R] proof of Lemma 4.1).
+- The kernel and the reference agree line for line on 990 pairs.
 
 ## What stays open
 
-1. `H(c,c')` and the side of a periodic pair are decided here for roots only. Other representatives need side witnesses (`SideWitnessExtraction`) and a closure certificate.
-2. The cited theorems need payload instances in the theorem-tag ledger. [F] gives sketches for Lemmas 5.1, 6.1 and 6.2 and refers to other papers for details.
-3. No bound is known here for the period of a separating pair, so failure at a bound shows nothing.
+1. Sides and closures are decided for these countably many representatives only. A general parameter, given by a box or a nest, needs its own side witness (`SideWitnessExtraction`) and closure certificate.
+2. These representatives all have trivial fibers by the cited theorems, so nothing here bears on `ResidualClosureNoMissingLinks`.
+3. The cited theorems have payload instances on this domain only ([C1 representative payload instances](C1_representative_payload_instances.md)). [F] gives sketches for Lemmas 5.1, 6.1 and 6.2 and refers to other papers for details.

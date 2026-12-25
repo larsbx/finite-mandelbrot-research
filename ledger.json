@@ -216,7 +216,7 @@
       ]
     },
     "SeparatorCatalogueCompleteness": {
-      "id": "sha256:35b09ded538dc79efd39d7636d9bdca83332fa234c10f6004a32f31cb18d64aa",
+      "id": "sha256:f2646dc7efec50511e2eeb6f15a224b6af91646627795f235d65442d3e28bb34",
       "kind": "pending_dependency",
       "statement": "every admitted classical separator is eventually enumerated",
       "scope": "the final C1 proof object",
@@ -224,7 +224,7 @@
       "evidence": [
         [
           "reason",
-          "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; side-witness extraction, closure certificates and theorem-tag payload instances are open"
+          "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; side witnesses for general parameters and a theorem-tag family for the imported orbit-portrait theorems are open"
         ]
       ],
       "tags": [
@@ -232,7 +232,7 @@
       ]
     },
     "FiberDefinitionAdapter": {
-      "id": "sha256:ac21dab2efef4580124794bd0d44869d2ed6966f5d8f891cdfa8e02ed97ba70d",
+      "id": "sha256:540b82132ccac2ca994c106f55de6b48f2c8f60b73cc22aa8f65dede4796491a",
       "kind": "pending_dependency",
       "statement": "persistent finite non-separation presents the classical same-fiber relation on the covered domain",
       "scope": "the final C1 proof object",
@@ -240,7 +240,7 @@
       "evidence": [
         [
           "reason",
-          "scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; they are checked on roots only and the adapter does not carry the clause"
+          "scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; the relation is computed with the clause, and its FiberDefinitionEquivalence payload instantiated, for roots, centers and Misiurewicz points, not for general parameters"
         ]
       ],
       "tags": [
@@ -310,7 +310,7 @@
       ]
     },
     "TheoremTagPayloadInstances": {
-      "id": "sha256:6f46f0ed3ee8df0fd8a66efd86e76243cd137c9dba62f34cd7372153ca3dd5e6",
+      "id": "sha256:40fc7b74ae3e224a9e511b01029e2b34a6810f1fb5f3a55bf02326093f153e4a",
       "kind": "pending_dependency",
       "statement": "every imported theorem tag the final object uses has an instantiated assumption payload",
       "scope": "the final C1 proof object",
@@ -318,7 +318,7 @@
       "evidence": [
         [
           "reason",
-          "scaffolded: the payload schema exists, the instances do not discharge final-proof obligations yet"
+          "scaffolded: landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; other tags and parameters have none"
         ]
       ],
       "tags": [
@@ -362,7 +362,7 @@
       "tags": []
     },
     "C1": {
-      "id": "sha256:606e57e3118fc3bca5fcbe3b051baeb5216c4be02a4e395dd49511269a9b321d",
+      "id": "sha256:4af461827dbfdbfdd8d3b1c82f2ba67ded1ecc97cca1955ba38e76531225d2cc",
       "kind": "pending_dependency",
       "statement": "the C1 proof object is accepted",
       "scope": "the final C1 proof object",
@@ -375,14 +375,14 @@
           "accepted"
         ],
         [
-          "sha256:35b09ded538dc79efd39d7636d9bdca83332fa234c10f6004a32f31cb18d64aa",
+          "sha256:f2646dc7efec50511e2eeb6f15a224b6af91646627795f235d65442d3e28bb34",
           "every admitted classical separator is eventually enumerated",
           "C1/SeparatorCatalogueCompleteness",
           "same",
           "accepted"
         ],
         [
-          "sha256:ac21dab2efef4580124794bd0d44869d2ed6966f5d8f891cdfa8e02ed97ba70d",
+          "sha256:540b82132ccac2ca994c106f55de6b48f2c8f60b73cc22aa8f65dede4796491a",
           "persistent finite non-separation presents the classical same-fiber relation on the covered domain",
           "C1/FiberDefinitionAdapter",
           "same",
@@ -417,7 +417,7 @@
           "accepted"
         ],
         [
-          "sha256:6f46f0ed3ee8df0fd8a66efd86e76243cd137c9dba62f34cd7372153ca3dd5e6",
+          "sha256:40fc7b74ae3e224a9e511b01029e2b34a6810f1fb5f3a55bf02326093f153e4a",
           "every imported theorem tag the final object uses has an instantiated assumption payload",
           "C1/TheoremTagPayloadInstances",
           "same",
