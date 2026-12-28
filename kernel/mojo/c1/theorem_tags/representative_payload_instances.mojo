@@ -28,30 +28,80 @@ comptime RAYS_VERSION = "arXiv:math/9711213v2"
 comptime RAYS_SHA256 = "3581efcf5668b9bb769ec43b26d41307af7cb2e9db99add587c95ec09d9ebceb"
 comptime FIBERS_VERSION = "arXiv:math/9902155v1"
 comptime FIBERS_SHA256 = "2ad1d8850bbf6c4ed9ae6e7f292479de71e26a4eb77c3628fd36caf151f151ae"
+comptime MISIUREWICZ_SOURCE_VERSION = "doi:10.5802/aif.1307"
+comptime MISIUREWICZ_SOURCE_SHA256 = "62814c83a69566bfcc8cb2e59eeda149b5a4506cfe68af5855a6814717535ec2"
+comptime PARABOLIC_SOURCE_VERSION = "LMS Lecture Note Series 274, 2000, 133-160"
+comptime PARABOLIC_SOURCE_SHA256 = "b784c8639d105d6b2384362461c29cef192f47b510ac795c9739b043e2974d39"
 
 comptime LANDING = 0
 comptime TRIVIAL_FIBER = 1
 
 
+struct SecondSource(Copyable, Equatable):
+    """Another source for `replaces`. `own_steps` names the steps of docs/C1_fiber_second_sources.md it needs."""
+    var replaces: String
+    var version: String
+    var sha256: String
+    var locator: String
+    var own_steps: String
+
+    def __init__(out self, replaces: String, version: String, sha256: String, locator: String, own_steps: String):
+        self.replaces = replaces
+        self.version = version
+        self.sha256 = sha256
+        self.locator = locator
+        self.own_steps = own_steps
+
+    def __eq__(self, other: Self) -> Bool:
+        return (
+            self.replaces == other.replaces and self.version == other.version and self.sha256 == other.sha256 and
+            self.locator == other.locator and self.own_steps == other.own_steps
+        )
+
+    def __ne__(self, other: Self) -> Bool:
+        return not self == other
+
+
 struct PinnedStatement(Copyable, Equatable):
-    """`rests_on_sketch`: the source proves it through a lemma for which it gives only a sketch."""
+    """`sketched`: the lemmas its proof uses for which the source gives only a sketch."""
     var version: String
     var sha256: String
     var locator: String
     var covered_class: String
-    var rests_on_sketch: Bool
+    var sketched: List[String]
+    var second_sources: List[SecondSource]
 
-    def __init__(out self, version: String, sha256: String, locator: String, covered_class: String, rests_on_sketch: Bool):
+    def __init__(
+        out self, version: String, sha256: String, locator: String, covered_class: String,
+        sketched: List[String] = [], second_sources: List[SecondSource] = [],
+    ):
         self.version = version
         self.sha256 = sha256
         self.locator = locator
         self.covered_class = covered_class
-        self.rests_on_sketch = rests_on_sketch
+        self.sketched = sketched.copy()
+        self.second_sources = second_sources.copy()
+
+    def replaced(self, name: String) -> Bool:
+        for source in self.second_sources:
+            if source.replaces == name:
+                return True
+        return False
+
+    def rests_on_sketch(self) -> Bool:
+        """No second source gives the statement itself, and some sketched lemma has none either."""
+        if self.replaced(self.locator):
+            return False
+        for lemma in self.sketched:
+            if not self.replaced(lemma):
+                return True
+        return False
 
     def __eq__(self, other: Self) -> Bool:
         return (
             self.version == other.version and self.sha256 == other.sha256 and self.locator == other.locator and
-            self.covered_class == other.covered_class and self.rests_on_sketch == other.rests_on_sketch
+            self.covered_class == other.covered_class and self.sketched == other.sketched and
+            self.second_sources == other.second_sources
         )
 
     def __ne__(self, other: Self) -> Bool:
@@ -127,30 +177,59 @@ def naming_ray_type(x: Representative) -> RayType:
 def portrait_statement() -> PinnedStatement:
     return PinnedStatement(
         PORTRAITS_VERSION, PORTRAITS_SHA256, "Thms. 1.2, 1.5, 2.4, Lemmas 2.6, 2.7, 6.1-6.3, Cors. 5.4, 5.5",
-        "periodic parameter rays", False,
+        "periodic parameter rays",
     )
 
 
 def landing_statement(kind: Int) -> PinnedStatement:
     if kind == MISIUREWICZ:
         return PinnedStatement(
-            RAYS_VERSION, RAYS_SHA256, "Thm. 1.1 (3), (4), proof of Lemma 4.1", "strictly preperiodic parameter rays", False
+            RAYS_VERSION, RAYS_SHA256, "Thm. 1.1 (3), (4), proof of Lemma 4.1", "strictly preperiodic parameter rays"
         )
-    return PinnedStatement(RAYS_VERSION, RAYS_SHA256, "Thm. 1.1 (1), (2)", "periodic parameter rays", False)
+    return PinnedStatement(RAYS_VERSION, RAYS_SHA256, "Thm. 1.1 (1), (2)", "periodic parameter rays")
+
+
+def primitive_root_source() -> SecondSource:
+    return SecondSource("Lemma 5.1", PARABOLIC_SOURCE_VERSION, PARABOLIC_SOURCE_SHA256, "Lemmas 3.5, 3.6", "")
+
+
+def critical_orbit_source() -> SecondSource:
+    return SecondSource(
+        "Lemma 6.1", MISIUREWICZ_SOURCE_VERSION, MISIUREWICZ_SOURCE_SHA256, "Lemmas 2.2-2.6", "Step A"
+    )
+
+
+def misiurewicz_approximation_source() -> SecondSource:
+    return SecondSource(
+        "Lemma 6.2", MISIUREWICZ_SOURCE_VERSION, MISIUREWICZ_SOURCE_SHA256, "Lemmas 2.3, 2.8, 2.11, 2.15",
+        "Step B, Step C",
+    )
+
+
+def misiurewicz_fiber_source() -> SecondSource:
+    return SecondSource("Thm. 6.4", MISIUREWICZ_SOURCE_VERSION, MISIUREWICZ_SOURCE_SHA256, "Thm. 2.18", "")
 
 
 def trivial_fiber_statement(kind: Int) -> PinnedStatement:
     if kind == MISIUREWICZ:
-        return PinnedStatement(FIBERS_VERSION, FIBERS_SHA256, "Thm. 6.4", "Misiurewicz parameters", True)
+        return PinnedStatement(
+            FIBERS_VERSION, FIBERS_SHA256, "Thm. 6.4", "Misiurewicz parameters",
+            ["Lemma 6.1", "Lemma 6.2"], [misiurewicz_fiber_source()],
+        )
     if kind == CENTER:
-        return PinnedStatement(FIBERS_VERSION, FIBERS_SHA256, "Prop. 3.3", "interiors of hyperbolic components", False)
-    return PinnedStatement(FIBERS_VERSION, FIBERS_SHA256, "Cor. 5.3", "closures of hyperbolic components", True)
+        return PinnedStatement(FIBERS_VERSION, FIBERS_SHA256, "Prop. 3.3", "interiors of hyperbolic components")
+    return PinnedStatement(
+        FIBERS_VERSION, FIBERS_SHA256, "Cor. 5.3", "closures of hyperbolic components",
+        ["Lemma 5.1"], [primitive_root_source()],
+    )
 
 
 def fiber_definition_statement() -> PinnedStatement:
     return PinnedStatement(
         FIBERS_VERSION, FIBERS_SHA256, "Defs. 3.1, 3.2, Cor. 5.3, Prop. 7.6",
-        "roots, centers and Misiurewicz points of the Mandelbrot set", True,
+        "roots, centers and Misiurewicz points of the Mandelbrot set",
+        ["Lemma 5.1", "Lemma 6.1", "Lemma 6.2"],
+        [primitive_root_source(), critical_orbit_source(), misiurewicz_approximation_source()],
     )
 
 
@@ -394,6 +473,17 @@ def representative_payload_instances_smoke() -> Bool:
     var repinned = landing_statement(MISIUREWICZ)
     repinned.sha256 = FIBERS_SHA256
     if RepresentativePayload(LANDING, repinned, branch, RayType(3, 3)).admissible():
+        return False
+    # The sketch flag follows from the second sources: none is left, and dropping one restores it.
+    for statement in [trivial_fiber_statement(ROOT), trivial_fiber_statement(MISIUREWICZ), fiber_definition_statement()]:
+        var stripped = statement.copy()
+        _ = stripped.second_sources.pop()
+        if statement.rests_on_sketch() or not stripped.rests_on_sketch() or stripped == statement:
+            return False
+    # Rejected: a statement without the second source it needs.
+    var unsupported = trivial_fiber_statement(MISIUREWICZ)
+    unsupported.second_sources = []
+    if RepresentativePayload(TRIVIAL_FIBER, unsupported, branch, RayType(3, 3)).admissible():
         return False
     # The fiber definition on pairs: accepted relations, then claims that do not replay.
     var prefix = SeparatorPrefix(4)

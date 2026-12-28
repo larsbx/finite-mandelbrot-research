@@ -38,7 +38,7 @@ accepts_c1_final_proof_object
 | `ExitClosureForC1` | `SCAFFOLDED` | every residual exit has a finite closing payload | connect exit certificates to final proof object |
 | `BoundaryEqualitySoundness` | `SCAFFOLDED` | accepted boundary equality implies equality in the adapter | reject label-only equality and require finite/analytic payload |
 | `TheoremTagImportSoundness` | `SCAFFOLDED` | accepted imported theorem tags carry valid assumptions | enumerate accepted theorem families and assumptions |
-| `TheoremTagPayloadInstances` | `SCAFFOLDED` | imported tags used by the final object carry instantiated payloads | pin second sources for the sketched lemmas, then instantiate the remaining families of the import ledger |
+| `TheoremTagPayloadInstances` | `SCAFFOLDED` | imported tags used by the final object carry instantiated payloads | instantiate the remaining families of the import ledger |
 
 The final object does not require these, so a status of theirs never blocks
 acceptance; the ledger carries them because they are what the required

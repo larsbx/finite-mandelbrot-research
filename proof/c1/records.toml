@@ -132,7 +132,7 @@ source_or_reason = "scaffolded: orbit-portrait, landing, trivial-fiber and fiber
 dependencies = []
 tags = ["status:scaffolded"]
 final_role = "imported tags used by the final object carry instantiated payloads"
-next_action = "pin second sources for the sketched lemmas, then instantiate the remaining families of the import ledger"
+next_action = "instantiate the remaining families of the import ledger"
 
 [[record]]
 name = "TheoremTagImportLedger"
