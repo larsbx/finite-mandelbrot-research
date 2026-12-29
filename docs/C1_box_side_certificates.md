@@ -2,7 +2,7 @@
 
 Status: finite side witnesses for parameters given by small squares. `SeparatorCatalogueCompleteness` and `FiberDefinitionAdapter` stay `SCAFFOLDED`; no theorem tag or proof status changes. C1 is not proved.
 
-Kernel: `kernel/mojo/c1/separator/box_side.mojo`, with reference `reference/python/c1/box_side_reference.py`. [M] is Milnor's paper as pinned in [C1 two-ray separator catalogue](C1_two_ray_catalogue.md).
+Kernel: the finite checker `kernel/mojo/c1/separator/ray_traps.mojo` and the adapter `kernel/mojo/c1/bridge/box_side_adapter.mojo`, with reference `reference/python/c1/box_side_reference.py`. [M] is Milnor's paper as pinned in [C1 two-ray separator catalogue](C1_two_ray_catalogue.md).
 
 ## Statement
 
@@ -13,6 +13,19 @@ Let `R = (a, b)` be a periodic ray pair of ray period `n >= 2` with open wake `W
 So two squares with opposite verdicts for one pair are separated by it, for every choice of a parameter in each. If both parameters are in `M`, they are in different fibers. `UNRESOLVED` is not a verdict.
 
 The parameters in `C` need not be in `M`, and nothing is assumed about where `C` meets `M`.
+
+## Layers
+
+The finite checker handles integer records `(x, y, r)`, their square roots and quadrance inequalities. It returns `COMMON_TRAP`, `TRAPS_APART` or `UNDECIDED`, and names no disc, wake or landing point. The adapter supplies the reading:
+
+| Finite | Reading |
+|---|---|
+| record `(x, y, r)` | closed disc with center `(x, y)` and radius `r` |
+| `d.refines(e)`: `r_e > r_d` and quadrance of centers `< (r_e - r_d)^2` | `d` lies in the interior of `e` |
+| `d.apart(e)`: quadrance of centers `> (r_d + r_e)^2` | the discs are disjoint |
+| `COMMON_TRAP`, `TRAPS_APART` | `INSIDE`, `OUTSIDE`, by the soundness theorem |
+
+The rest of this note uses the readings.
 
 ## The certificate
 

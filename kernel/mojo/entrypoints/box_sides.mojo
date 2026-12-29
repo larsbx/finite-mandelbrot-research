@@ -4,8 +4,9 @@
 # each listed square of parameters lies, with the level reached
 # (pixi run box-sides). See docs/C1_box_side_certificates.md.
 
-from c1.separator.box_side import INSIDE_WAKE, OUTSIDE_WAKE, UNIT, box_side, covering
+from c1.bridge.box_side_adapter import INSIDE_WAKE, OUTSIDE_WAKE, box_side, covering
 from c1.separator.component_roots import root_pairs
+from c1.separator.ray_traps import UNIT
 
 comptime PERIOD = 5
 

@@ -35,7 +35,7 @@ from c1.residual.residual_directive_carrier import residual_directive_carrier_sm
 from c1.carrier.carrier_density_profile import carrier_density_profile_smoke
 from c1.separator.separated_density import separated_density_smoke
 from c1.separator.representative_separation import representative_separation_smoke
-from c1.separator.box_side import box_side_smoke
+from c1.bridge.box_side_adapter import box_side_smoke
 from c1.separator.two_ray_catalogue import two_ray_catalogue_smoke
 from certificates.misiurewicz_catalogue import misiurewicz_catalogue_smoke
 from c1.wake.misiurewicz_prefix_graph import misiurewicz_prefix_graph_smoke

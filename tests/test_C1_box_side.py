@@ -15,12 +15,12 @@ sys.path.insert(0, str(ROOT / "tests"))
 
 from mojo_include import mojo_run  # noqa: E402
 from reference.python.c1 import box_side_reference  # noqa: E402
-from reference.python.c1.box_side_reference import UNIT, box_side, covering, root_disc  # noqa: E402
+from reference.python.c1.box_side_reference import UNIT, box_side, covering, root_bound  # noqa: E402
 from reference.python.c1.representative_separation_reference import (  # noqa: E402
     Representative, encloses, inside, root_pairs,
 )
 
-KERNEL = ROOT / "kernel/mojo/c1/separator/box_side.mojo"
+KERNEL = ROOT / "kernel/mojo/c1/bridge/box_side_adapter.mojo"
 DOC = ROOT / "docs/C1_box_side_certificates.md"
 CENTERS = [(0, 0), (-1048576, 0), (-2097152, 0), (0, 1048576), (-1469218, 0), (-1840125, 0), (-1374389, 0),
            (-128514, 781042), (-762210, 198076), (314573, 524288), (419430, 419430), (-786432, 0)]
@@ -111,7 +111,7 @@ def test_root_disc_holds_the_roots_of_exact_squares():
     rng = random.Random(2)
     for _ in range(300):
         d, c = (covering(rng.randrange(-9 * UNIT, 9 * UNIT), rng.randrange(-9 * UNIT, 9 * UNIT), rng.randrange(1, UNIT)) for _ in "dc")
-        s = root_disc(d, c)
+        s = root_bound(d, c)
         if s is None:
             continue
         # For w on the rim of s, w^2 is at least as far from the center of d - c as the two radii together.
@@ -125,13 +125,13 @@ def test_root_step_fits_a_signed_64_bit_integer(monkeypatch):
 
     def measured(d, c):
         mx, my = d.x - c.x, d.y - c.y
-        s = root_disc(d, c)
+        s = root_bound(d, c)
         squares.append(mx * mx + my * my)
         if s:
             residuals.append((s.x**2 - s.y**2 - mx * UNIT) ** 2 + (2 * s.x * s.y - my * UNIT) ** 2)
         return s
 
-    monkeypatch.setattr(box_side_reference, "root_disc", measured)
+    monkeypatch.setattr(box_side_reference, "root_bound", measured)
     for x, y in [*CENTERS, (0, 9 * 2**18 - 2**10)]:
         for n, p in [(2, root_pairs(2)[0]), (5, root_pairs(5)[-1]), (7, root_pairs(7)[0])]:
             box_side(*residues(n, p), n, covering(4 * x, 4 * y, UNIT >> 12))
@@ -142,3 +142,11 @@ def test_scope_is_disclosed():
     doc = DOC.read_text(encoding="utf-8")
     assert "C1 is not proved" in doc and "`UNRESOLVED` is not a verdict" in doc
     assert "def box_sides_bear_on_residual_closure() -> Bool:\n    return False" in KERNEL.read_text(encoding="utf-8")
+
+
+def test_the_finite_checker_names_no_disc_and_the_adapter_carries_the_reading():
+    finite = (ROOT / "kernel/mojo/c1/separator/ray_traps.mojo").read_text(encoding="utf-8")
+    code = "\n".join(line for line in finite.splitlines() if not line.startswith("#")).lower()
+    assert not [w for w in ("disc", "disk", "circle", "interior", "wake", "landing", "julia") if w in code]
+    assert "bridge" not in code
+    assert "read as the closed disc" in KERNEL.read_text(encoding="utf-8")
