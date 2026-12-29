@@ -131,6 +131,6 @@ Kneading sequences are eventually periodic with preperiod and period bounded by 
 
 ## What stays open
 
-1. Sides and closures are decided for these countably many representatives only. A general parameter, given by a box or a nest, needs its own side witness (`SideWitnessExtraction`) and closure certificate.
+1. Sides and closures are decided for these countably many representatives only. For a general parameter, given by a box or a nest, sides are certified in [C1 box side certificates](C1_box_side_certificates.md), except at roots of the ray period in question. A closure certificate is open.
 2. These representatives all have trivial fibers by the cited theorems, so nothing here bears on `ResidualClosureNoMissingLinks`.
 3. The cited theorems have payload instances on this domain only ([C1 representative payload instances](C1_representative_payload_instances.md)). [F] only sketches Lemmas 5.1, 6.1 and 6.2; other sources and the steps to apply them are in [C1 second sources for the sketched fiber lemmas](C1_fiber_second_sources.md).

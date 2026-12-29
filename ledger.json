@@ -216,7 +216,7 @@
       ]
     },
     "SeparatorCatalogueCompleteness": {
-      "id": "sha256:b9624684eaa77e408235b1a82c4c790ba1802e6eed80ddc7fa3ab44b8eab3b2f",
+      "id": "sha256:3f30c6a92ec15e2131b082bab955f3d10380e04d6fb7a5ef4fee9c8b55da4c9d",
       "kind": "pending_dependency",
       "statement": "every admitted classical separator is eventually enumerated",
       "scope": "the final C1 proof object",
@@ -224,7 +224,7 @@
       "evidence": [
         [
           "reason",
-          "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; the imported orbit-portrait and landing theorems have theorem-tag payloads there; side witnesses for general parameters are open"
+          "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; the imported orbit-portrait and landing theorems have theorem-tag payloads there; docs/C1_box_side_certificates.md certifies sides for small squares of parameters; closure certificates for them are open"
         ]
       ],
       "tags": [
@@ -362,7 +362,7 @@
       "tags": []
     },
     "C1": {
-      "id": "sha256:1b166e43d47fe116ffe703d74acf794d1103808a3e26074dda9f28be7da2dd1f",
+      "id": "sha256:940bbd6eab2d12df1df12e6bdd51d89f2ea2c51cef1962ce740ee41396552d0a",
       "kind": "pending_dependency",
       "statement": "the C1 proof object is accepted",
       "scope": "the final C1 proof object",
@@ -375,7 +375,7 @@
           "accepted"
         ],
         [
-          "sha256:b9624684eaa77e408235b1a82c4c790ba1802e6eed80ddc7fa3ab44b8eab3b2f",
+          "sha256:3f30c6a92ec15e2131b082bab955f3d10380e04d6fb7a5ef4fee9c8b55da4c9d",
           "every admitted classical separator is eventually enumerated",
           "C1/SeparatorCatalogueCompleteness",
           "same",
