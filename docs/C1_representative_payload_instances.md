@@ -57,5 +57,5 @@ The proposition cited for `separator_family_matches_fiber_definition` is a writt
 ## What this does not establish
 
 1. No payload exists for a parameter given by a box or a nest.
-2. The second sources import results of Douady-Hubbard, Lavaurs, Wittner and Shishikura, which are not pinned. Steps A to C are written proofs without outside review.
+2. The second sources import results of Douady-Hubbard, Lavaurs, Wittner and Shishikura, which are not pinned. The [bridge audit](C1_fiber_bridge_audit.md) checks conditional steps and proposes a shorter dependency route. The tables above describe the unchanged kernel.
 3. All these fibers are trivial by the cited theorems. Nothing here bears on `ResidualClosureNoMissingLinks`.
