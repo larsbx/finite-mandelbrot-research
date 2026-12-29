@@ -12,19 +12,19 @@ Here the finite data *names* the parameter: a Misiurewicz point is by definition
 
 ## Statements imported
 
-[M] is J. Milnor, *Periodic orbits, external rays and the Mandelbrot set*, arXiv:math/9905169v1. [R] is D. Schleicher, *Rational Parameter Rays of the Mandelbrot Set*, arXiv:math/9711213v2. [F] is D. Schleicher, *On Fibers and Local Connectivity of Mandelbrot and Multibrot Sets*, arXiv:math/9902155v1. The kernel pins all three by version and by SHA-256 of the PDF read.
+[M] is J. Milnor, *Periodic orbits, external rays and the Mandelbrot set*, arXiv:math/9905169v1. [R] is D. Schleicher, *Rational Parameter Rays of the Mandelbrot Set*, arXiv:math/9711213v2. [F] is D. Schleicher, *On Fibers and Local Connectivity of Mandelbrot and Multibrot Sets*, arXiv:math/9902155v1. [T] and [P] are the two papers of Tan Lei named in [C1 second sources for the sketched fiber lemmas](C1_fiber_second_sources.md). The kernel pins all five by version and by SHA-256 of the PDF read.
 
-| Tag | Representative | Statement | Rests on a sketch |
-| --- | --- | --- | --- |
-| `OrbitPortraitRayPairing` | root, center | [M] Thms. 1.2, 1.5, 2.4, Lemmas 2.6, 2.7, 6.1-6.3, Cors. 5.4, 5.5 | no |
-| `RationalParameterRayLanding` | root | [R] Thm. 1.1 (1), (2) | no |
-| `RationalParameterRayLanding` | Misiurewicz | [R] Thm. 1.1 (3), (4), proof of Lemma 4.1 | no |
-| `KnownTrivialFiberClass` | center | [F] Prop. 3.3 | no |
-| `KnownTrivialFiberClass` | root | [F] Cor. 5.3 | yes, Lemma 5.1 |
-| `KnownTrivialFiberClass` | Misiurewicz | [F] Thm. 6.4 | yes, Lemmas 6.1 and 6.2 |
-| `FiberDefinitionEquivalence` | two of them | [F] Defs. 3.1, 3.2, Cor. 5.3, Prop. 7.6 | yes, Lemmas 5.1, 6.1 and 6.2 |
+| Tag | Representative | Statement | Sketched in [F] | Second source | Rests on a sketch |
+| --- | --- | --- | --- | --- | --- |
+| `OrbitPortraitRayPairing` | root, center | [M] Thms. 1.2, 1.5, 2.4, Lemmas 2.6, 2.7, 6.1-6.3, Cors. 5.4, 5.5 | - | - | no |
+| `RationalParameterRayLanding` | root | [R] Thm. 1.1 (1), (2) | - | - | no |
+| `RationalParameterRayLanding` | Misiurewicz | [R] Thm. 1.1 (3), (4), proof of Lemma 4.1 | - | - | no |
+| `KnownTrivialFiberClass` | center | [F] Prop. 3.3 | - | - | no |
+| `KnownTrivialFiberClass` | root | [F] Cor. 5.3 | Lemma 5.1 | [P] Lemmas 3.5, 3.6 | no |
+| `KnownTrivialFiberClass` | Misiurewicz | [F] Thm. 6.4 | Lemmas 6.1, 6.2 | [T] Thm. 2.18, for the theorem itself | no |
+| `FiberDefinitionEquivalence` | two of them | [F] Defs. 3.1, 3.2, Cor. 5.3, Prop. 7.6 | Lemmas 5.1, 6.1, 6.2 | [P] Lemmas 3.5, 3.6; [T] Lemmas 2.2-2.6 with Step A; [T] Lemmas 2.3, 2.8, 2.11, 2.15 with Steps B, C | no |
 
-"Rests on a sketch" means the source itself proves the statement through a lemma for which it gives only a sketch and refers elsewhere. The flag is carried in the record. It does not block admission, and it marks where a second source should be pinned. A center has no landing payload, because no ray lands there.
+"Rests on a sketch" means the source proves the statement through a lemma for which it gives only a sketch, and no second source is pinned for that lemma or for the statement. The flag is computed from the lists in the record, not declared. A payload whose statement lacks a listed second source is rejected. Steps A to C are arguments of this repository, written in the second-sources note, so the last row depends on them; the two trivial-fiber rows do not. A center has no landing payload, because no ray lands there.
 
 ## What is checked
 
@@ -57,5 +57,5 @@ The proposition cited for `separator_family_matches_fiber_definition` is a writt
 ## What this does not establish
 
 1. No payload exists for a parameter given by a box or a nest.
-2. The trivial-fiber and fiber-definition statements marked above rest on lemmas the source only sketches. No second source is pinned for them.
+2. The second sources import results of Douady-Hubbard, Lavaurs, Wittner and Shishikura, which are not pinned. Steps A to C are written proofs without outside review.
 3. All these fibers are trivial by the cited theorems. Nothing here bears on `ResidualClosureNoMissingLinks`.
