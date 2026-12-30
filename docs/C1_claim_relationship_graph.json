@@ -65,8 +65,8 @@
       "statement": "persistent finite non-separation presents the classical same-fiber relation on the covered domain",
       "scope": "the final C1 proof object",
       "record_kind": "pending_dependency",
-      "source": "reason: scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; the relation is computed with the clause, and its FiberDefinitionEquivalence payload instantiated, for roots, centers and Misiurewicz points; docs/C1_common_closure.md checks the common-closure branch for certified boxes and nests, with a separate strict gap for distinctness; general parameters are open",
-      "leaks": "scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; the relation is computed with the clause, and its FiberDefinitionEquivalence payload instantiated, for roots, centers and Misiurewicz points; docs/C1_common_closure.md checks the common-closure branch for certified boxes and nests, with a separate strict gap for distinctness; general parameters are open"
+      "source": "reason: scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; the relation is computed with the clause, and its FiberDefinitionEquivalence payload instantiated, for roots, centers and Misiurewicz points; docs/C1_common_closure.md checks the common-closure branch for certified boxes and nests, with a separate strict gap for distinctness. docs/C1_periodic_boxes.md checks strict periodic separation with independent membership evidence. The general converse remains open",
+      "leaks": "scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; the relation is computed with the clause, and its FiberDefinitionEquivalence payload instantiated, for roots, centers and Misiurewicz points; docs/C1_common_closure.md checks the common-closure branch for certified boxes and nests, with a separate strict gap for distinctness. docs/C1_periodic_boxes.md checks strict periodic separation with independent membership evidence. The general converse remains open"
     },
     {
       "id": "ResidualClosureNoMissingLinks",
@@ -98,8 +98,8 @@
       "statement": "a finite separator certificate implies classical rational-ray separation",
       "scope": "the final C1 proof object",
       "record_kind": "pending_dependency",
-      "source": "reason: scaffolded: the side and landing checks exist as checker shapes, the proof objects do not",
-      "leaks": "scaffolded: the side and landing checks exist as checker shapes, the proof objects do not"
+      "source": "reason: scaffolded: docs/C1_periodic_boxes.md replays opposite trap records for one periodic pair and proves conditional transport in Lean. The analytic trap interpretation remains open in Lean",
+      "leaks": "scaffolded: docs/C1_periodic_boxes.md replays opposite trap records for one periodic pair and proves conditional transport in Lean. The analytic trap interpretation remains open in Lean"
     },
     {
       "id": "TheoremTagAssumptionPayloads",
@@ -140,8 +140,8 @@
       "statement": "every imported theorem tag the final object uses has an instantiated assumption payload",
       "scope": "the final C1 proof object",
       "record_kind": "pending_dependency",
-      "source": "reason: scaffolded: orbit-portrait, landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; docs/C1_common_closure.md adds closure and distinctness payloads on a restricted box and nest domain. General parameters remain open",
-      "leaks": "scaffolded: orbit-portrait, landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; docs/C1_common_closure.md adds closure and distinctness payloads on a restricted box and nest domain. General parameters remain open"
+      "source": "reason: scaffolded: orbit-portrait, landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; docs/C1_common_closure.md adds closure and distinctness payloads on a restricted box and nest domain. docs/C1_periodic_boxes.md adds a forward periodic separator payload on that domain and elementary orbit cases. General parameters remain open",
+      "leaks": "scaffolded: orbit-portrait, landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; docs/C1_common_closure.md adds closure and distinctness payloads on a restricted box and nest domain. docs/C1_periodic_boxes.md adds a forward periodic separator payload on that domain and elementary orbit cases. General parameters remain open"
     },
     {
       "id": "RequiredBlocksAssumed",

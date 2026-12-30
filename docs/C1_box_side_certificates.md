@@ -92,5 +92,5 @@ Ray periods are 2 to 7, `|c| + radius <= 9/4`, and at most 240 levels. In units,
 
 1. The closure clause is decided for squares inside a hyperbolic component ([C1 box component certificates](C1_box_component_certificates.md)), and refuted for squares outside the closures of given periods ([C1 squares at the boundary of a component](C1_box_boundary_squares.md)). A box straddling a boundary cannot establish membership from its center.
 2. The proofs above are written, not machine-checked, and use the theorems of [M] as imports.
-3. The [common-closure payload](C1_common_closure.md) covers a separate branch. A general side payload is open.
+3. The [common-closure payload](C1_common_closure.md) covers a separate branch. The [periodic payload](C1_periodic_boxes.md) checks two strict sides and requires independent membership in M for a fiber conclusion. General extraction remains open.
 4. Nothing here bears on `ResidualClosureNoMissingLinks`.
