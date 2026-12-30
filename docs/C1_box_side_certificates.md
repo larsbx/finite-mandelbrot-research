@@ -78,11 +78,11 @@ This is `SideWitnessExtraction` for nests of squares, outside countably many par
 
 ## Range and arithmetic
 
-Ray periods are 2 to 7, `|c| + radius <= 9/4`, and at most 80 levels. In units, a center at the outermost level has modulus below `2^30.1`, so the squared modulus in the root step is below `2^60.3`. The residual of a root is below `2^29`, so its squared modulus is below `2^59`. All other products are smaller. Everything fits a signed 64-bit integer, and a test measures the first two.
+Ray periods are 2 to 7, `|c| + radius <= 9/4`, and at most 240 levels. In units, a center at the outermost level has modulus below `2^30.1`, so the squared modulus in the root step is below `2^60.3`. The residual of a root is below `2^29`, so its squared modulus is below `2^59`. All other products are smaller. Everything fits a signed 64-bit integer, and a test measures the first two.
 
 ## Evidence
 
-- Kernel and reference agree line for line on 900 verdicts with their levels: 12 squares at three sizes against all 25 pairs of ray period 2 to 5. 876 are decided. The others are at the largest sizes or near a root of the same ray period.
+- Kernel and reference agree line for line on 900 verdicts with their levels: 12 squares at three sizes against all 25 pairs of ray period 2 to 5. 880 are decided. The others are at the largest sizes or near a root of the same ray period.
 - For seven parameters with known ray data, the verdicts equal the order of parameter rays. Three of them are real centers located by an exact sign change.
 - All pairs of ray period 6 and 7 are decided correctly at `-2`.
 - Random squares respect nesting of wakes, complex conjugation and passage to smaller squares.
@@ -90,7 +90,7 @@ Ray periods are 2 to 7, `|c| + radius <= 9/4`, and at most 80 levels. In units, 
 
 ## What stays open
 
-1. A closure certificate for squares: whether two parameters share the closure of a hyperbolic component is decided for named representatives only.
+1. The closure clause is decided for squares inside a hyperbolic component ([C1 box component certificates](C1_box_component_certificates.md)), not for squares that meet a boundary.
 2. The proofs above are written, not machine-checked, and use the theorems of [M] as imports.
 3. No theorem-tag payload is built for a square.
 4. Nothing here bears on `ResidualClosureNoMissingLinks`.

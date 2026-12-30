@@ -14,6 +14,7 @@ structure-streams = "mojo run -I kernel/mojo -I vendor/mojo kernel/mojo/entrypoi
 two-ray-catalogue = "mojo run -I kernel/mojo -I vendor/mojo kernel/mojo/entrypoints/two_ray_catalogue.mojo"
 representative-separation = "mojo run -I kernel/mojo -I vendor/mojo kernel/mojo/entrypoints/representative_separation.mojo"
 box-sides = "mojo run -I kernel/mojo -I vendor/mojo kernel/mojo/entrypoints/box_sides.mojo"
+box-components = "mojo run -I kernel/mojo -I vendor/mojo kernel/mojo/entrypoints/box_components.mojo"
 representative-payloads = "mojo run -I kernel/mojo -I vendor/mojo kernel/mojo/entrypoints/representative_payloads.mojo"
 type-sieve = "mojo run -I kernel/mojo -I vendor/mojo kernel/mojo/entrypoints/critical_type_sieve.mojo"
 mojo-build = "mojo build -I kernel/mojo -I vendor/mojo kernel/mojo/smoke/smoke_tests.mojo -o .pixi/finite-mandelbrot-smoke"

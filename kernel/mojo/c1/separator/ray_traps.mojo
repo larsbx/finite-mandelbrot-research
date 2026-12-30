@@ -14,7 +14,7 @@ from c1.separator.component_roots import MAX_RAY_PERIOD, RootPair
 
 comptime UNIT = 1 << 22
 comptime UNIT_SLACK = 32
-comptime MAX_LEVELS = 80
+comptime MAX_LEVELS = 240
 
 comptime UNDECIDED = 0
 comptime COMMON_TRAP = 1

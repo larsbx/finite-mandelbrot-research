@@ -68,17 +68,17 @@ next_action = "convert side/landing checks into proof objects"
 name = "SeparatorCatalogueCompleteness"
 kind = "pending_dependency"
 statement = "every admitted classical separator is eventually enumerated"
-source_or_reason = "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; the imported orbit-portrait and landing theorems have theorem-tag payloads there; docs/C1_box_side_certificates.md certifies sides for small squares of parameters; closure certificates for them are open"
+source_or_reason = "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; the imported orbit-portrait and landing theorems have theorem-tag payloads there; docs/C1_box_side_certificates.md certifies sides for small squares of parameters; docs/C1_box_component_certificates.md certifies closures for squares inside a hyperbolic component; squares that meet a boundary are open"
 dependencies = []
 tags = ["status:scaffolded"]
 final_role = "every admitted classical separator is eventually enumerated"
-next_action = "certify a common hyperbolic closure for parameters given by boxes or nests"
+next_action = "decide closures for squares that meet the boundary of a hyperbolic component"
 
 [[record]]
 name = "FiberDefinitionAdapter"
 kind = "pending_dependency"
 statement = "persistent finite non-separation presents the classical same-fiber relation on the covered domain"
-source_or_reason = "scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; the relation is computed with the clause, and its FiberDefinitionEquivalence payload instantiated, for roots, centers and Misiurewicz points, not for general parameters"
+source_or_reason = "scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; the relation is computed with the clause, and its FiberDefinitionEquivalence payload instantiated, for roots, centers and Misiurewicz points; docs/C1_box_component_certificates.md adds squares inside a hyperbolic component without a payload; general parameters are open"
 dependencies = []
 tags = ["status:scaffolded"]
 final_role = "persistent finite non-separation presents the classical same-fiber relation on the covered domain"
