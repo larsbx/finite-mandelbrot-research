@@ -68,11 +68,11 @@ next_action = "convert side/landing checks into proof objects"
 name = "SeparatorCatalogueCompleteness"
 kind = "pending_dependency"
 statement = "every admitted classical separator is eventually enumerated"
-source_or_reason = "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; the imported orbit-portrait and landing theorems have theorem-tag payloads there; side witnesses for general parameters are open"
+source_or_reason = "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; the imported orbit-portrait and landing theorems have theorem-tag payloads there; docs/C1_box_side_certificates.md certifies sides for small squares of parameters; closure certificates for them are open"
 dependencies = []
 tags = ["status:scaffolded"]
 final_role = "every admitted classical separator is eventually enumerated"
-next_action = "extract side witnesses for parameters given by boxes or nests"
+next_action = "certify a common hyperbolic closure for parameters given by boxes or nests"
 
 [[record]]
 name = "FiberDefinitionAdapter"
