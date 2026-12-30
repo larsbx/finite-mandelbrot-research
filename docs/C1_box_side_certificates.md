@@ -90,7 +90,7 @@ Ray periods are 2 to 7, `|c| + radius <= 9/4`, and at most 240 levels. In units,
 
 ## What stays open
 
-1. The closure clause is decided for squares inside a hyperbolic component ([C1 box component certificates](C1_box_component_certificates.md)), and refuted for squares outside the closures of given periods ([C1 squares at the boundary of a component](C1_box_boundary_squares.md)). Squares that meet a boundary cannot be decided.
+1. The closure clause is decided for squares inside a hyperbolic component ([C1 box component certificates](C1_box_component_certificates.md)), and refuted for squares outside the closures of given periods ([C1 squares at the boundary of a component](C1_box_boundary_squares.md)). A box straddling a boundary cannot establish membership from its center.
 2. The proofs above are written, not machine-checked, and use the theorems of [M] as imports.
-3. No theorem-tag payload is built for a square.
+3. The [common-closure payload](C1_common_closure.md) covers a separate branch. A general side payload is open.
 4. Nothing here bears on `ResidualClosureNoMissingLinks`.
