@@ -37,6 +37,7 @@ from c1.separator.separated_density import separated_density_smoke
 from c1.separator.representative_separation import representative_separation_smoke
 from c1.bridge.box_side_adapter import box_side_smoke
 from c1.bridge.box_component_adapter import box_component_smoke
+from c1.bridge.box_exterior_adapter import box_exterior_smoke
 from c1.separator.two_ray_catalogue import two_ray_catalogue_smoke
 from certificates.misiurewicz_catalogue import misiurewicz_catalogue_smoke
 from c1.wake.misiurewicz_prefix_graph import misiurewicz_prefix_graph_smoke
@@ -332,6 +333,7 @@ def run_smoke_tests() raises -> Bool:
     _ = report.record("representative separation", representative_separation_smoke())
     _ = report.record("box side certificates", box_side_smoke())
     _ = report.record("box component certificates", box_component_smoke())
+    _ = report.record("box exterior certificates", box_exterior_smoke())
     _ = report.record("representative payload instances", representative_payload_instances_smoke())
     _ = report.record("carrier density profile", carrier_density_profile_smoke())
     _ = report.record("Misiurewicz exact-type catalogue", misiurewicz_catalogue_smoke())
