@@ -216,7 +216,7 @@
       ]
     },
     "SeparatorCatalogueCompleteness": {
-      "id": "sha256:e4f93d379a12995d8d977dc59452c0bd32708719ac31bbdb0c5eb459172a05e3",
+      "id": "sha256:c17727fd2e14bbcabfc791b197f9bccb92051f1e9fad22a3eb586bf8aa934ceb",
       "kind": "pending_dependency",
       "statement": "every admitted classical separator is eventually enumerated",
       "scope": "the final C1 proof object",
@@ -224,7 +224,7 @@
       "evidence": [
         [
           "reason",
-          "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; the imported orbit-portrait and landing theorems have theorem-tag payloads there; docs/C1_box_side_certificates.md certifies sides for small squares of parameters; docs/C1_box_component_certificates.md certifies closures for squares inside a hyperbolic component; squares that meet a boundary are open"
+          "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; the imported orbit-portrait and landing theorems have theorem-tag payloads there; docs/C1_box_side_certificates.md certifies sides for small squares of parameters; docs/C1_box_component_certificates.md certifies closures for squares inside a hyperbolic component; docs/C1_box_boundary_squares.md certifies squares outside the closures of given periods and shows that no square decides a boundary parameter"
         ]
       ],
       "tags": [
@@ -362,7 +362,7 @@
       "tags": []
     },
     "C1": {
-      "id": "sha256:bfc00ffa80c57b901c95f7f9971970c33d55f7f27201710f442e7c9250b603f8",
+      "id": "sha256:7782f060af89dd2cb0bcba10dd9b1dc499ea47f8fd67ef7b48cc7b694e7db364",
       "kind": "pending_dependency",
       "statement": "the C1 proof object is accepted",
       "scope": "the final C1 proof object",
@@ -375,7 +375,7 @@
           "accepted"
         ],
         [
-          "sha256:e4f93d379a12995d8d977dc59452c0bd32708719ac31bbdb0c5eb459172a05e3",
+          "sha256:c17727fd2e14bbcabfc791b197f9bccb92051f1e9fad22a3eb586bf8aa934ceb",
           "every admitted classical separator is eventually enumerated",
           "C1/SeparatorCatalogueCompleteness",
           "same",
