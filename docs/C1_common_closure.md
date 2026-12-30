@@ -4,6 +4,8 @@ A witness consists of one root pair P and a stage index for each input. Its conc
 
 C1 and `ResidualClosureNoMissingLinks` are open. No ledger status changes. The [fiber convention](C1_fiber_separator_family.md) and source versions are those of #68.
 
+The [periodic separator](C1_periodic_boxes.md) handles the other positive branch. It can use this membership check separately for each input.
+
 ## What the checker concludes
 
 | Evidence | Conclusion |

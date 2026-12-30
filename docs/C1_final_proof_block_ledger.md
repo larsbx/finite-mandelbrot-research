@@ -31,9 +31,9 @@ accepts_c1_final_proof_object
 
 | Block | Current status | Final role | Current next action |
 |---|---:|---|---|
-| `SeparatorCatalogueSoundness` | `SCAFFOLDED` | finite separator certificate implies classical rational-ray separation | convert side/landing checks into proof objects |
+| `SeparatorCatalogueSoundness` | `SCAFFOLDED` | finite separator certificate implies classical rational-ray separation | prove the analytic side and landing implications for the finite trap checker |
 | `SeparatorCatalogueCompleteness` | `SCAFFOLDED` | every admitted classical separator is eventually enumerated | certify the analytic side and return adapters for boxes and extend boundary witnesses beyond specified tails |
-| `FiberDefinitionAdapter` | `SCAFFOLDED` | persistent finite non-separation presents the classical same-fiber relation on the covered domain | connect the periodic separator branch to certified box sides and address nests with no certified closure |
+| `FiberDefinitionAdapter` | `SCAFFOLDED` | persistent finite non-separation presents the classical same-fiber relation on the covered domain | derive side extraction for refining nests and supply membership for parameters beyond the certified cases |
 | `ResidualClosureNoMissingLinks` | `OPEN_FRONTIER` | persistent non-separation exits only through finite separation, boundary equality, or established trivial-fiber tag | eliminate missing-link exits |
 | `ExitClosureForC1` | `SCAFFOLDED` | every residual exit has a finite closing payload | connect exit certificates to final proof object |
 | `BoundaryEqualitySoundness` | `SCAFFOLDED` | accepted boundary equality implies equality in the adapter | reject label-only equality and require finite/analytic payload |
