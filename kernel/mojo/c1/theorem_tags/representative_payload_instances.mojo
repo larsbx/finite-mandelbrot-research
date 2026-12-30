@@ -9,9 +9,10 @@
 
 from c1.separator.component_roots import RootPair
 from c1.separator.representative_separation import (
-    CENTER, COMMON_CLOSURE, MISIUREWICZ, ROOT, Representative, SAME_POINT, SEPARATED, Separation, SeparatorPrefix,
+    CENTER, COMMON_CLOSURE, INSIDE, MISIUREWICZ, ROOT, Representative, SAME_POINT, SEPARATED, Separation, SeparatorPrefix,
     UNRESOLVED, replays, separation,
 )
+from c1.separator.tan_cuts import INVALID_CUTS, RETAINED, TanCut, closed_side_scan, replacement_replays
 from c1.separator.two_ray_catalogue import _orbit, _portrait_classes
 from c1.theorem_tags.theorem_tag_assumption_payloads import (
     AssumptionPayloadKind, PayloadConclusionKind, PayloadStrengthClass, TheoremTagPayload,
@@ -38,7 +39,7 @@ comptime TRIVIAL_FIBER = 1
 
 
 struct SecondSource(Copyable, Equatable):
-    """Another source for `replaces`. `own_steps` names the steps of docs/C1_fiber_second_sources.md it needs."""
+    """Pinned external results with the separate local implications needed to apply them."""
     var replaces: String
     var version: String
     var sha256: String
@@ -63,7 +64,7 @@ struct SecondSource(Copyable, Equatable):
 
 
 struct PinnedStatement(Copyable, Equatable):
-    """`sketched`: the lemmas its proof uses for which the source gives only a sketch."""
+    """`sketched` lists dependencies requiring second-source coverage on the selected route."""
     var version: String
     var sha256: String
     var locator: String
@@ -84,7 +85,10 @@ struct PinnedStatement(Copyable, Equatable):
 
     def replaced(self, name: String) -> Bool:
         for source in self.second_sources:
-            if source.replaces == name:
+            if source.replaces == name and (
+                source == primitive_root_source() or source == misiurewicz_fiber_source() or
+                source == periodic_replacement_source()
+            ):
                 return True
         return False
 
@@ -193,28 +197,27 @@ def primitive_root_source() -> SecondSource:
     return SecondSource("Lemma 5.1", PARABOLIC_SOURCE_VERSION, PARABOLIC_SOURCE_SHA256, "Lemmas 3.5, 3.6", "")
 
 
-def critical_orbit_source() -> SecondSource:
-    return SecondSource(
-        "Lemma 6.1", MISIUREWICZ_SOURCE_VERSION, MISIUREWICZ_SOURCE_SHA256, "Lemmas 2.2-2.6", "Step A"
-    )
-
-
-def misiurewicz_approximation_source() -> SecondSource:
-    return SecondSource(
-        "Lemma 6.2", MISIUREWICZ_SOURCE_VERSION, MISIUREWICZ_SOURCE_SHA256, "Lemmas 2.3, 2.8, 2.11, 2.15",
-        "Step B, Step C",
-    )
-
-
 def misiurewicz_fiber_source() -> SecondSource:
-    return SecondSource("Thm. 6.4", MISIUREWICZ_SOURCE_VERSION, MISIUREWICZ_SOURCE_SHA256, "Thm. 2.18", "")
+    # T 2.15 supplies the cuts. T 2.18 supplies a basis for the same closed pieces.
+    return SecondSource(
+        "Thm. 6.4", MISIUREWICZ_SOURCE_VERSION, MISIUREWICZ_SOURCE_SHA256,
+        "Lemma 2.15, Thm. 2.18", "Tan.closedAdapter, Tan.locate, Tan.singleton_iff",
+    )
+
+
+def periodic_replacement_source() -> SecondSource:
+    # Pointwise replacement, weaker than the uniform assertion of F 6.2.
+    return SecondSource(
+        "Prop. 7.6 (periodic replacement)", MISIUREWICZ_SOURCE_VERSION, MISIUREWICZ_SOURCE_SHA256,
+        "Lemmas 2.3, 2.10, 2.11, 2.12", "Step B, Tan.periodicBetween, Tan.periodicAt, Tan.replacePair",
+    )
 
 
 def trivial_fiber_statement(kind: Int) -> PinnedStatement:
     if kind == MISIUREWICZ:
         return PinnedStatement(
             FIBERS_VERSION, FIBERS_SHA256, "Thm. 6.4", "Misiurewicz parameters",
-            ["Lemma 6.1", "Lemma 6.2"], [misiurewicz_fiber_source()],
+            ["Thm. 6.4"], [misiurewicz_fiber_source()],
         )
     if kind == CENTER:
         return PinnedStatement(FIBERS_VERSION, FIBERS_SHA256, "Prop. 3.3", "interiors of hyperbolic components")
@@ -228,8 +231,8 @@ def fiber_definition_statement() -> PinnedStatement:
     return PinnedStatement(
         FIBERS_VERSION, FIBERS_SHA256, "Defs. 3.1, 3.2, Cor. 5.3, Prop. 7.6",
         "roots, centers and Misiurewicz points of the Mandelbrot set",
-        ["Lemma 5.1", "Lemma 6.1", "Lemma 6.2"],
-        [primitive_root_source(), critical_orbit_source(), misiurewicz_approximation_source()],
+        ["Lemma 5.1", "Thm. 6.4", "Prop. 7.6 (periodic replacement)"],
+        [primitive_root_source(), misiurewicz_fiber_source(), periodic_replacement_source()],
     )
 
 
@@ -283,7 +286,10 @@ struct RepresentativePayload(Copyable):
         if self.conclusion == LANDING:
             # No ray lands at a center.
             return kind != CENTER and self.statement == landing_statement(kind)
-        return self.conclusion == TRIVIAL_FIBER and self.statement == trivial_fiber_statement(kind)
+        return (
+            self.conclusion == TRIVIAL_FIBER and self.statement == trivial_fiber_statement(kind) and
+            not self.statement.rests_on_sketch()
+        )
 
     def admissible(self) -> Bool:
         if self.conclusion == LANDING:
@@ -310,15 +316,65 @@ struct FiberRelationPayload(Copyable):
             var named = landing_payload(x).admissible() if x.kind == MISIUREWICZ else portrait_payload(x.pair).admissible()
             if not named:
                 return False
+            if x.kind == MISIUREWICZ and not trivial_fiber_payload(x).admissible():
+                return False
+        return True
+
+    def admits_replacement(self, cuts: List[TanCut]) -> Bool:
+        """Bind the closed-side derivation to this ordered pair and its actual periodic witness."""
+        if self.claim.verdict != SEPARATED or not self.admissible():
+            return False
+        if not replacement_replays(cuts, self.first, self.second, self.claim.witness):
+            return False
+        return self._cut_imports(cuts)
+
+    def admits_via_landing(self, cuts: List[TanCut], auxiliary: List[TanCut]) -> Bool:
+        """The second scan separates the center from the first hit's actual landing."""
+        if self.claim.verdict != SEPARATED or not self.admissible():
+            return False
+        var i = closed_side_scan(cuts, self.first, self.second)
+        if i < 0 or cuts[i].periodic or not self._cut_imports(cuts):
+            return False
+        var q = cuts[i].landing()
+        var j = closed_side_scan(auxiliary, self.first, q)
+        if j < 0 or not self._cut_imports(auxiliary):
+            return False
+        # Step B at whichever of the two Misiurewicz points lies inside.
+        # The first claim and the intermediate claim must use the same pair.
+        var inner = self.first
+        var other = q
+        if auxiliary[j]._side(q) == INSIDE:
+            inner = q
+            other = self.first
+        var middle = FiberRelationPayload(self.statement, inner, other, self.claim)
+        return middle.admits_replacement([auxiliary[j]])
+
+    def _cut_imports(self, cuts: List[TanCut]) -> Bool:
+        for cut in cuts:
+            if not landing_payload(cut.landing()).admissible():
+                return False
+            if not cut.periodic and not landing_payload(Representative(cut.hi)).admissible():
+                return False
         return True
 
     def separator_import_checked(self) -> Bool:
         """The rays of a separating pair need their own landing import."""
-        return self.claim.verdict != SEPARATED or landing_payload(Representative(ROOT, self.claim.witness)).admissible()
+        if self.claim.verdict != SEPARATED:
+            return True
+        var p = self.claim.witness
+        if not landing_payload(Representative(ROOT, p)).admissible():
+            return False
+        # A supplied periodic witness needs no approximation. Replay the
+        # strict side test in either orientation with a Misiurewicz center.
+        if self.first.kind == MISIUREWICZ:
+            return replacement_replays([TanCut(p)], self.first, self.second, p)
+        if self.second.kind == MISIUREWICZ:
+            return replacement_replays([TanCut(p)], self.second, self.first, p)
+        return True
 
     def scope_checked(self) -> Bool:
         return (
-            self.statement == fiber_definition_statement() and
+            self.statement == fiber_definition_statement() and not self.statement.rests_on_sketch() and
             replays(self.claim, self.first, self.second) and
             self.naming_imports_checked() and
             self.separator_import_checked()
@@ -433,7 +489,79 @@ def instances_bear_on_residual_closure() -> Bool:
 # --- smoke --------------------------------------------------------------------
 
 
+def tan_direct_smoke() -> Bool:
+    var m = Representative(RayAddr(1, 2))
+    var x = Representative(RayAddr(9, 56))
+    var s = TanCut(RayAddr(5, 12), RayAddr(7, 12))
+    var b = RootPair(1, 2, 2)
+    var a = RootPair(3, 4, 3)
+    var statement = fiber_definition_statement()
+    var shrink = FiberRelationPayload(statement, m, x, Separation(SEPARATED, a))
+    var expand = FiberRelationPayload(statement, x, m, Separation(SEPARATED, b))
+    if not (shrink.admits_replacement([s]) and expand.admits_replacement([s])):
+        return False
+    if not shrink.admits_replacement([TanCut(a)]) or shrink.admits_replacement([TanCut(b)]):
+        return False
+    # Both periodic witnesses separate, but the wrong nesting cannot replay.
+    if FiberRelationPayload(statement, m, x, Separation(SEPARATED, b)).admits_replacement([s]):
+        return False
+    if FiberRelationPayload(statement, x, m, Separation(SEPARATED, a)).admits_replacement([s]):
+        return False
+    # A periodic pair through the target does not separate it.
+    if FiberRelationPayload(statement, x, Representative(ROOT, b), Separation(SEPARATED, b)).admits_replacement([s]):
+        return False
+    var q = TanCut(RayAddr(9, 56), RayAddr(11, 56))
+    # Auxiliary scan in each orientation, including a periodic witness
+    # disjoint from the first cut and an instance at the period cap.
+    var sixth = Representative(RayAddr(1, 6))
+    var via_center = FiberRelationPayload(statement, m, sixth, Separation(SEPARATED, a))
+    if not via_center.admits_via_landing([q], [s]) or via_center.admits_replacement([q]):
+        return False
+    if via_center.admits_via_landing([q], [q]) or via_center.admits_via_landing([q], []):
+        return False
+    var tight = TanCut(RayAddr(211, 504), RayAddr(293, 504))
+    var via_landing = FiberRelationPayload(statement, x, m, Separation(SEPARATED, RootPair(53, 74, 7)))
+    if not via_landing.admits_via_landing([tight], [s]):
+        return False
+    if via_landing.admits_via_landing([tight], [TanCut(a)]):
+        return False
+    var third_ray = Representative(RayAddr(15, 56))
+    if closed_side_scan([q], m, third_ray) != RETAINED or closed_side_scan([q], third_ray, m) != INVALID_CUTS:
+        return False
+    if closed_side_scan([s], x, Representative(s.hi)) != RETAINED:
+        return False
+    if closed_side_scan([], m, x) != INVALID_CUTS or closed_side_scan([s, s], m, x) != INVALID_CUTS:
+        return False
+    # A malformed or inactive later wall invalidates even an earlier hit.
+    if shrink.admits_replacement([s, TanCut(RayAddr(1, 514), RayAddr(3, 514))]):
+        return False
+    if shrink.admits_replacement([s, TanCut(b)]) or shrink.admits_replacement([TanCut(s.hi, s.lo)]):
+        return False
+    # Reject omissions, substitutions and stale adapter bindings even with a valid pair.
+    for j in range(3):
+        var missing = statement.copy()
+        _ = missing.second_sources.pop(j)
+        if not missing.rests_on_sketch() or FiberRelationPayload(missing, m, x, shrink.claim).admissible():
+            return False
+    for old in ["Lemma 2.15", "Thm. 2.18", "Lemmas 2.2-2.6"]:
+        var incomplete = statement.copy()
+        incomplete.second_sources[1].locator = old
+        if not incomplete.rests_on_sketch() or FiberRelationPayload(incomplete, m, x, shrink.claim).admissible():
+            return False
+    var stale = statement.copy()
+    stale.second_sources[2].own_steps = "Step B, Step C"
+    if not stale.rests_on_sketch() or FiberRelationPayload(stale, m, x, shrink.claim).admissible():
+        return False
+    var wrong = trivial_fiber_statement(MISIUREWICZ)
+    wrong.second_sources[0].sha256 = FIBERS_SHA256
+    return wrong.rests_on_sketch() and not RepresentativePayload(
+        TRIVIAL_FIBER, wrong, m, naming_ray_type(m)
+    ).admissible()
+
+
 def representative_payload_instances_smoke() -> Bool:
+    if not tan_direct_smoke():
+        return False
     var basilica = RootPair(1, 2, 2)
     var root = Representative(ROOT, basilica)
     var center = Representative(CENTER, basilica)
