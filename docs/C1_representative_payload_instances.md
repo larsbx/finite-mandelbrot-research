@@ -56,6 +56,6 @@ The Lean theorem `Tan.fiberDefinition` proves this reduction conditionally. The 
 
 ## What this does not establish
 
-1. No payload exists for a parameter given by a box or a nest.
+1. A separate [common-closure payload](C1_common_closure.md) covers certified boxes and nests. It checks only the shared-closure branch of the definition.
 2. The second sources import results of Douady-Hubbard, Lavaurs, Wittner and Shishikura, which are not pinned. The [bridge audit](C1_fiber_bridge_audit.md) records the source qualifications. The direct route is now used in both payloads.
 3. All these fibers are trivial by the cited theorems. Nothing here bears on `ResidualClosureNoMissingLinks`.
