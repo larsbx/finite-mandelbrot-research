@@ -17,7 +17,7 @@ from typing import NamedTuple
 
 UNIT = 2**22  # every coordinate and radius is an integer multiple of 1/UNIT
 UNIT_SLACK = 32  # radius, in units, of the bounds around roots of unity
-MAX_LEVELS = 80
+MAX_LEVELS = 240
 MAX_RAY_PERIOD = 7
 CYCLE_RADII = tuple(UNIT >> e for e in range(2, 16))
 
