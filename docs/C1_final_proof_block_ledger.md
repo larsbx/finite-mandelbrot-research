@@ -31,8 +31,8 @@ accepts_c1_final_proof_object
 
 | Block | Current status | Final role | Current next action |
 |---|---:|---|---|
-| `SeparatorCatalogueSoundness` | `SCAFFOLDED` | finite separator certificate implies classical rational-ray separation | convert side/landing checks into proof objects |
-| `SeparatorCatalogueCompleteness` | `SCAFFOLDED` | every admitted classical separator is eventually enumerated | build theorem-tag payloads for certified squares, and state the relation for nests in no hyperbolic closure |
+| `SeparatorCatalogueSoundness` | `SCAFFOLDED` | finite separator certificate implies classical rational-ray separation | route the general side and landing checks through the recomputed certificate class |
+| `SeparatorCatalogueCompleteness` | `SCAFFOLDED` | every admitted classical separator is eventually enumerated | state the relation for nests in no hyperbolic closure |
 | `FiberDefinitionAdapter` | `SCAFFOLDED` | persistent finite non-separation presents the classical same-fiber relation on the covered domain | extend the domain beyond representatives given by finite ray data |
 | `ResidualClosureNoMissingLinks` | `OPEN_FRONTIER` | persistent non-separation exits only through finite separation, boundary equality, or established trivial-fiber tag | eliminate missing-link exits |
 | `ExitClosureForC1` | `SCAFFOLDED` | every residual exit has a finite closing payload | connect exit certificates to final proof object |

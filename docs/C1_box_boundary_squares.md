@@ -65,4 +65,4 @@ Periods are 1 to 7 and `|c| + radius <= 9/4`. Hints and their orbits have coordi
 
 1. Each certificate covers finitely many periods. That a parameter misses the closures of all periods has no finite certificate here.
 2. Parameters in no hyperbolic closure are where triviality of the fiber is not given by [F] Cor. 5.3. Certifying that a square misses closures says nothing about their fibers, so nothing here bears on `ResidualClosureNoMissingLinks`.
-3. The proofs are written, not machine-checked, and use theorems of [M] and [F] as imports. No theorem-tag payload is built for a square.
+3. The proofs are written, not machine-checked, and use theorems of [M] and [F] as imports. No theorem-tag payload is built for a square that misses closures.

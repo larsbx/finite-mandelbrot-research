@@ -200,7 +200,7 @@
   },
   "records": {
     "SeparatorCatalogueSoundness": {
-      "id": "sha256:17b59bbb79937941b8d482456df51fb18d892f41a4f5c859f107f21971aba24a",
+      "id": "sha256:f2aae8d0429e116e929b361d1695d70049acc6a074efdf9f1ba8242e0d086574",
       "kind": "pending_dependency",
       "statement": "a finite separator certificate implies classical rational-ray separation",
       "scope": "the final C1 proof object",
@@ -208,7 +208,7 @@
       "evidence": [
         [
           "reason",
-          "scaffolded: the side and landing checks exist as checker shapes, the proof objects do not"
+          "scaffolded: docs/C1_square_payload_instances.md proves the implication for one certificate class, periodic pairs with recomputed sides of squares and representatives; the general side and landing checks are checker shapes without proof objects"
         ]
       ],
       "tags": [
@@ -232,7 +232,7 @@
       ]
     },
     "FiberDefinitionAdapter": {
-      "id": "sha256:31fba068ab3eac8f9d0167a5b33ec25fbd39074aa0f16f56b5759f6763931d45",
+      "id": "sha256:523f4f2d69fbb26301cb8a094a3eccc72e68529443b74b39a4f8000081985d9c",
       "kind": "pending_dependency",
       "statement": "persistent finite non-separation presents the classical same-fiber relation on the covered domain",
       "scope": "the final C1 proof object",
@@ -240,7 +240,7 @@
       "evidence": [
         [
           "reason",
-          "scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; the relation is computed with the clause, and its FiberDefinitionEquivalence payload instantiated, for roots, centers and Misiurewicz points; docs/C1_box_component_certificates.md adds squares inside a hyperbolic component without a payload; general parameters are open"
+          "scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; the relation is computed with the clause, and its FiberDefinitionEquivalence payload instantiated, for roots, centers and Misiurewicz points; docs/C1_box_component_certificates.md adds squares inside a hyperbolic component; docs/C1_square_payload_instances.md has payloads for those and for separated squares; persistent non-separation of general parameters is open"
         ]
       ],
       "tags": [
@@ -310,7 +310,7 @@
       ]
     },
     "TheoremTagPayloadInstances": {
-      "id": "sha256:fae6d484b61037163928f799ff013bbae224b6042083661368afa2582b0ff6fc",
+      "id": "sha256:caad80a18d95e92bacdfa12f24b2ae375b42bfc16236dd656c04db797501281a",
       "kind": "pending_dependency",
       "statement": "every imported theorem tag the final object uses has an instantiated assumption payload",
       "scope": "the final C1 proof object",
@@ -318,7 +318,7 @@
       "evidence": [
         [
           "reason",
-          "scaffolded: orbit-portrait, landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; other tags and parameters have none"
+          "scaffolded: orbit-portrait, landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; docs/C1_square_payload_instances.md adds trivial-fiber and separation payloads for squares; other tags have none"
         ]
       ],
       "tags": [
@@ -362,13 +362,13 @@
       "tags": []
     },
     "C1": {
-      "id": "sha256:7782f060af89dd2cb0bcba10dd9b1dc499ea47f8fd67ef7b48cc7b694e7db364",
+      "id": "sha256:5df4f877b2e6e7ea4ad77c42a59eadcdd398d7219da5d0eada0435d7498310f7",
       "kind": "pending_dependency",
       "statement": "the C1 proof object is accepted",
       "scope": "the final C1 proof object",
       "depends_on": [
         [
-          "sha256:17b59bbb79937941b8d482456df51fb18d892f41a4f5c859f107f21971aba24a",
+          "sha256:f2aae8d0429e116e929b361d1695d70049acc6a074efdf9f1ba8242e0d086574",
           "a finite separator certificate implies classical rational-ray separation",
           "C1/SeparatorCatalogueSoundness",
           "same",
@@ -382,7 +382,7 @@
           "accepted"
         ],
         [
-          "sha256:31fba068ab3eac8f9d0167a5b33ec25fbd39074aa0f16f56b5759f6763931d45",
+          "sha256:523f4f2d69fbb26301cb8a094a3eccc72e68529443b74b39a4f8000081985d9c",
           "persistent finite non-separation presents the classical same-fiber relation on the covered domain",
           "C1/FiberDefinitionAdapter",
           "same",
@@ -417,7 +417,7 @@
           "accepted"
         ],
         [
-          "sha256:fae6d484b61037163928f799ff013bbae224b6042083661368afa2582b0ff6fc",
+          "sha256:caad80a18d95e92bacdfa12f24b2ae375b42bfc16236dd656c04db797501281a",
           "every imported theorem tag the final object uses has an instantiated assumption payload",
           "C1/TheoremTagPayloadInstances",
           "same",

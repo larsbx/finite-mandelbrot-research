@@ -58,11 +58,11 @@ expect = "present"
 name = "SeparatorCatalogueSoundness"
 kind = "pending_dependency"
 statement = "a finite separator certificate implies classical rational-ray separation"
-source_or_reason = "scaffolded: the side and landing checks exist as checker shapes, the proof objects do not"
+source_or_reason = "scaffolded: docs/C1_square_payload_instances.md proves the implication for one certificate class, periodic pairs with recomputed sides of squares and representatives; the general side and landing checks are checker shapes without proof objects"
 dependencies = []
 tags = ["status:scaffolded"]
 final_role = "finite separator certificate implies classical rational-ray separation"
-next_action = "convert side/landing checks into proof objects"
+next_action = "route the general side and landing checks through the recomputed certificate class"
 
 [[record]]
 name = "SeparatorCatalogueCompleteness"
@@ -72,13 +72,13 @@ source_or_reason = "scaffolded: two-ray codes are computed, normalized and fairl
 dependencies = []
 tags = ["status:scaffolded"]
 final_role = "every admitted classical separator is eventually enumerated"
-next_action = "build theorem-tag payloads for certified squares, and state the relation for nests in no hyperbolic closure"
+next_action = "state the relation for nests in no hyperbolic closure"
 
 [[record]]
 name = "FiberDefinitionAdapter"
 kind = "pending_dependency"
 statement = "persistent finite non-separation presents the classical same-fiber relation on the covered domain"
-source_or_reason = "scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; the relation is computed with the clause, and its FiberDefinitionEquivalence payload instantiated, for roots, centers and Misiurewicz points; docs/C1_box_component_certificates.md adds squares inside a hyperbolic component without a payload; general parameters are open"
+source_or_reason = "scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; the relation is computed with the clause, and its FiberDefinitionEquivalence payload instantiated, for roots, centers and Misiurewicz points; docs/C1_box_component_certificates.md adds squares inside a hyperbolic component; docs/C1_square_payload_instances.md has payloads for those and for separated squares; persistent non-separation of general parameters is open"
 dependencies = []
 tags = ["status:scaffolded"]
 final_role = "persistent finite non-separation presents the classical same-fiber relation on the covered domain"
@@ -128,7 +128,7 @@ next_action = "enumerate accepted theorem families and assumptions"
 name = "TheoremTagPayloadInstances"
 kind = "pending_dependency"
 statement = "every imported theorem tag the final object uses has an instantiated assumption payload"
-source_or_reason = "scaffolded: orbit-portrait, landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; other tags and parameters have none"
+source_or_reason = "scaffolded: orbit-portrait, landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; docs/C1_square_payload_instances.md adds trivial-fiber and separation payloads for squares; other tags have none"
 dependencies = []
 tags = ["status:scaffolded"]
 final_role = "imported tags used by the final object carry instantiated payloads"

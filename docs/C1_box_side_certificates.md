@@ -92,5 +92,5 @@ Ray periods are 2 to 7, `|c| + radius <= 9/4`, and at most 240 levels. In units,
 
 1. The closure clause is decided for squares inside a hyperbolic component ([C1 box component certificates](C1_box_component_certificates.md)), and refuted for squares outside the closures of given periods ([C1 squares at the boundary of a component](C1_box_boundary_squares.md)). Squares that meet a boundary cannot be decided.
 2. The proofs above are written, not machine-checked, and use the theorems of [M] as imports.
-3. No theorem-tag payload is built for a square.
+3. The theorem-tag payloads for squares are in [C1 square payload instances](C1_square_payload_instances.md).
 4. Nothing here bears on `ResidualClosureNoMissingLinks`.
