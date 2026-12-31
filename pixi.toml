@@ -16,6 +16,7 @@ representative-separation = "mojo run -I kernel/mojo -I vendor/mojo kernel/mojo/
 box-sides = "mojo run -I kernel/mojo -I vendor/mojo kernel/mojo/entrypoints/box_sides.mojo"
 box-components = "mojo run -I kernel/mojo -I vendor/mojo kernel/mojo/entrypoints/box_components.mojo"
 box-exteriors = "mojo run -I kernel/mojo -I vendor/mojo kernel/mojo/entrypoints/box_exteriors.mojo"
+square-payloads = "mojo run -I kernel/mojo -I vendor/mojo kernel/mojo/entrypoints/square_payloads.mojo"
 common-closures = "mojo run -I kernel/mojo -I vendor/mojo kernel/mojo/entrypoints/common_closures.mojo"
 periodic-boxes = "mojo run -I kernel/mojo -I vendor/mojo kernel/mojo/entrypoints/periodic_boxes.mojo"
 representative-payloads = "mojo run -I kernel/mojo -I vendor/mojo kernel/mojo/entrypoints/representative_payloads.mojo"
