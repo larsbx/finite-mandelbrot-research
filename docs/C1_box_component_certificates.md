@@ -62,7 +62,7 @@ Periods are 1 to 7 and `|c| + radius <= 9/4`. Records are dropped when a coordin
 
 ## What stays open
 
-1. Squares that meet the boundary of a component have no return certificate. [C1 squares at the boundary of a component](C1_box_boundary_squares.md) shows that no certificate can decide them, and treats boundary parameters by name.
+1. Squares that meet the boundary of a component have no return certificate. [C1 squares at the boundary of a component](C1_box_boundary_squares.md) explains the limit of strict return tests. [Common closure](C1_common_closure.md) also treats specified tails by closed inequalities.
 2. That note certifies that a square misses the closed components of finitely many periods. All periods at once are open.
-3. The proofs are written, not machine-checked, and use theorems of [M] and [F] as imports. The theorem-tag payloads for squares are in [C1 square payload instances](C1_square_payload_instances.md).
+3. The proofs are written, not machine-checked, and use theorems of [M] and [F] as imports. The [common-closure payload](C1_common_closure.md) consumes a successful return and name as an explicit hypothesis.
 4. Nothing here bears on `ResidualClosureNoMissingLinks`: parameters in hyperbolic components have trivial fibers by [F] Cor. 5.3.

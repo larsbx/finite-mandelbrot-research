@@ -8,6 +8,10 @@ Kernel: `kernel/mojo/c1/theorem_tags/square_payload_instances.mojo`. The pinned 
 
 A *place* is either a square, standing for every parameter of the Mandelbrot set in it, or one root, center or Misiurewicz point named by ray data. The square needs no name and may lie in no hyperbolic component. Ray periods are 2 to 7.
 
+## Relation to the box and nest payloads
+
+[Common closure](C1_common_closure.md) and [periodic boxes](C1_periodic_boxes.md) treat boxes and nests, and they also certify membership in `M`. Between two squares the separation payload here is the weaker statement: it speaks only of the parameters of `M` in each square. The case that only this note covers is a square against a parameter named by ray data. Such a parameter can be irrational, so no box or specified tail denotes it exactly.
+
 ## The two payloads
 
 | Payload | Tag | Asserts | Finite witness, recomputed on checking | Pinned statements |

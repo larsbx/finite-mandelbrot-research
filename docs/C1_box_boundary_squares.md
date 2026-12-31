@@ -1,6 +1,6 @@
 # C1 squares at the boundary of a component
 
-Status: finite witnesses that a square of parameters misses closed hyperbolic components, and a proof that no square can witness a boundary parameter. `SeparatorCatalogueCompleteness` and `FiberDefinitionAdapter` stay `SCAFFOLDED`; no theorem tag or proof status changes. C1 is not proved.
+Status: finite witnesses that a square of parameters misses closed hyperbolic components, and the limits of strict interior and exterior tests at a boundary parameter. `SeparatorCatalogueCompleteness` and `FiberDefinitionAdapter` stay `SCAFFOLDED`; no theorem tag or proof status changes. C1 is not proved.
 
 Kernel: the finite checker `kernel/mojo/c1/separator/expanding_records.mojo` and the adapter `kernel/mojo/c1/bridge/box_exterior_adapter.mojo`, with reference `reference/python/c1/box_exterior_reference.py`. [M] and [F] are pinned in [C1 fiber separator family](C1_fiber_separator_family.md). Records `(x, y, r)` are read as closed discs, as in [C1 box side certificates](C1_box_side_certificates.md).
 
@@ -14,7 +14,7 @@ For a period `p` and a parameter `c`, exactly one of these holds:
 | `c` is in the closure of no such component | `misses_closures`, below |
 | `c` is on the boundary of such a component | none exists |
 
-A square that meets a boundary contains parameters of different cases, so no statement of either kind is true of the whole square. Shrinking helps unless `c` is itself on the boundary. An undecided square is not a verdict, and it does not show that a boundary is near.
+A square containing a boundary parameter cannot certify either strict statement for its entire extent. A [specified continuation](C1_common_closure.md) can give further information about its limit. Shrinking helps unless `c` is itself on the boundary. An undecided square is not a verdict, and it does not show that a boundary is near.
 
 ## The certificate
 
@@ -65,4 +65,4 @@ Periods are 1 to 7 and `|c| + radius <= 9/4`. Hints and their orbits have coordi
 
 1. Each certificate covers finitely many periods. That a parameter misses the closures of all periods has no finite certificate here.
 2. Parameters in no hyperbolic closure are where triviality of the fiber is not given by [F] Cor. 5.3. Certifying that a square misses closures says nothing about their fibers, so nothing here bears on `ResidualClosureNoMissingLinks`.
-3. The proofs are written, not machine-checked, and use theorems of [M] and [F] as imports. No theorem-tag payload is built for a square that misses closures.
+3. The proofs are written, not machine-checked, and use theorems of [M] and [F] as imports. The [common-closure payload](C1_common_closure.md) is separate from these exclusion tests.

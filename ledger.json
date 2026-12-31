@@ -200,7 +200,7 @@
   },
   "records": {
     "SeparatorCatalogueSoundness": {
-      "id": "sha256:f2aae8d0429e116e929b361d1695d70049acc6a074efdf9f1ba8242e0d086574",
+      "id": "sha256:5e71d99164fa94701560eb1a7732d64afaf40bc15483706ca20d3807c8fc7654",
       "kind": "pending_dependency",
       "statement": "a finite separator certificate implies classical rational-ray separation",
       "scope": "the final C1 proof object",
@@ -208,7 +208,7 @@
       "evidence": [
         [
           "reason",
-          "scaffolded: docs/C1_square_payload_instances.md proves the implication for one certificate class, periodic pairs with recomputed sides of squares and representatives; the general side and landing checks are checker shapes without proof objects"
+          "scaffolded: docs/C1_periodic_boxes.md replays opposite trap records for one periodic pair and proves conditional transport in Lean. The analytic trap interpretation remains open in Lean. docs/C1_square_payload_instances.md separates a square from a parameter named by ray data"
         ]
       ],
       "tags": [
@@ -216,7 +216,7 @@
       ]
     },
     "SeparatorCatalogueCompleteness": {
-      "id": "sha256:c17727fd2e14bbcabfc791b197f9bccb92051f1e9fad22a3eb586bf8aa934ceb",
+      "id": "sha256:62422f57194da95a7adfa23e3e2d1a81d560599accf6a3c0635ae45d11406b33",
       "kind": "pending_dependency",
       "statement": "every admitted classical separator is eventually enumerated",
       "scope": "the final C1 proof object",
@@ -224,7 +224,7 @@
       "evidence": [
         [
           "reason",
-          "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; the imported orbit-portrait and landing theorems have theorem-tag payloads there; docs/C1_box_side_certificates.md certifies sides for small squares of parameters; docs/C1_box_component_certificates.md certifies closures for squares inside a hyperbolic component; docs/C1_box_boundary_squares.md certifies squares outside the closures of given periods and shows that no square decides a boundary parameter"
+          "scaffolded: two-ray codes are computed, normalized and fairly enumerated in docs/C1_two_ray_catalogue.md; docs/C1_fiber_separator_family.md matches periodic ray pairs with the classical family and replaces component arcs by a closure clause; sides and closures are decided for roots, centers and Misiurewicz points; the imported orbit-portrait and landing theorems have theorem-tag payloads there; docs/C1_box_side_certificates.md certifies sides for small squares of parameters; docs/C1_box_component_certificates.md certifies closures for squares inside a hyperbolic component; docs/C1_box_boundary_squares.md certifies squares outside the closures of given periods and describes boundary limits. docs/C1_common_closure.md checks shared closure witnesses for boxes and nests"
         ]
       ],
       "tags": [
@@ -232,7 +232,7 @@
       ]
     },
     "FiberDefinitionAdapter": {
-      "id": "sha256:523f4f2d69fbb26301cb8a094a3eccc72e68529443b74b39a4f8000081985d9c",
+      "id": "sha256:9f97e3fed27887983ccb66efdc7d8a6e6b856b5f71d56fd4cc13ed283344d575",
       "kind": "pending_dependency",
       "statement": "persistent finite non-separation presents the classical same-fiber relation on the covered domain",
       "scope": "the final C1 proof object",
@@ -240,7 +240,7 @@
       "evidence": [
         [
           "reason",
-          "scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; the relation is computed with the clause, and its FiberDefinitionEquivalence payload instantiated, for roots, centers and Misiurewicz points; docs/C1_box_component_certificates.md adds squares inside a hyperbolic component; docs/C1_square_payload_instances.md has payloads for those and for separated squares; persistent non-separation of general parameters is open"
+          "scaffolded: the classical convention, on-separator routing and closure clause are stated in docs/C1_fiber_separator_family.md; the relation is computed with the clause, and its FiberDefinitionEquivalence payload instantiated, for roots, centers and Misiurewicz points; docs/C1_common_closure.md checks the common-closure branch for certified boxes and nests, with a separate strict gap for distinctness. docs/C1_periodic_boxes.md checks strict periodic separation with independent membership evidence. The general converse remains open. docs/C1_square_payload_instances.md separates a square from a parameter named by ray data"
         ]
       ],
       "tags": [
@@ -310,7 +310,7 @@
       ]
     },
     "TheoremTagPayloadInstances": {
-      "id": "sha256:caad80a18d95e92bacdfa12f24b2ae375b42bfc16236dd656c04db797501281a",
+      "id": "sha256:3491b2b7636dac09df545cfcaf3561468ebf829a27fcc3ef831984932a16cf47",
       "kind": "pending_dependency",
       "statement": "every imported theorem tag the final object uses has an instantiated assumption payload",
       "scope": "the final C1 proof object",
@@ -318,7 +318,7 @@
       "evidence": [
         [
           "reason",
-          "scaffolded: orbit-portrait, landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; docs/C1_square_payload_instances.md adds trivial-fiber and separation payloads for squares; other tags have none"
+          "scaffolded: orbit-portrait, landing, trivial-fiber and fiber-definition payloads are instantiated with recomputed witnesses for c = -2 and for the domain of docs/C1_representative_payload_instances.md; docs/C1_common_closure.md adds closure and distinctness payloads on a restricted box and nest domain. docs/C1_periodic_boxes.md adds a forward periodic separator payload on that domain and elementary orbit cases. General parameters remain open. docs/C1_square_payload_instances.md separates a square from a parameter named by ray data"
         ]
       ],
       "tags": [
@@ -362,27 +362,27 @@
       "tags": []
     },
     "C1": {
-      "id": "sha256:5df4f877b2e6e7ea4ad77c42a59eadcdd398d7219da5d0eada0435d7498310f7",
+      "id": "sha256:9fbc1bd9d508d134eecb3fcf9163062f7fcad87482554bf2cb3a6226fee737de",
       "kind": "pending_dependency",
       "statement": "the C1 proof object is accepted",
       "scope": "the final C1 proof object",
       "depends_on": [
         [
-          "sha256:f2aae8d0429e116e929b361d1695d70049acc6a074efdf9f1ba8242e0d086574",
+          "sha256:5e71d99164fa94701560eb1a7732d64afaf40bc15483706ca20d3807c8fc7654",
           "a finite separator certificate implies classical rational-ray separation",
           "C1/SeparatorCatalogueSoundness",
           "same",
           "accepted"
         ],
         [
-          "sha256:c17727fd2e14bbcabfc791b197f9bccb92051f1e9fad22a3eb586bf8aa934ceb",
+          "sha256:62422f57194da95a7adfa23e3e2d1a81d560599accf6a3c0635ae45d11406b33",
           "every admitted classical separator is eventually enumerated",
           "C1/SeparatorCatalogueCompleteness",
           "same",
           "accepted"
         ],
         [
-          "sha256:523f4f2d69fbb26301cb8a094a3eccc72e68529443b74b39a4f8000081985d9c",
+          "sha256:9f97e3fed27887983ccb66efdc7d8a6e6b856b5f71d56fd4cc13ed283344d575",
           "persistent finite non-separation presents the classical same-fiber relation on the covered domain",
           "C1/FiberDefinitionAdapter",
           "same",
@@ -417,7 +417,7 @@
           "accepted"
         ],
         [
-          "sha256:caad80a18d95e92bacdfa12f24b2ae375b42bfc16236dd656c04db797501281a",
+          "sha256:3491b2b7636dac09df545cfcaf3561468ebf829a27fcc3ef831984932a16cf47",
           "every imported theorem tag the final object uses has an instantiated assumption payload",
           "C1/TheoremTagPayloadInstances",
           "same",
